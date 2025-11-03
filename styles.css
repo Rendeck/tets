@@ -1,0 +1,123 @@
+/* Oculta todas las páginas del quiz por defecto, JS mostrará la primera */
+.quiz-page {
+    border: 1px solid #ddd;
+    padding: 30px;
+    margin-bottom: 20px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    display: none; 
+}
+
+#seccion-1 {
+    display: block; /* Muestra la primera sección al cargar */
+}
+
+/* Estilos de Formulario para la Hoja 1 */
+fieldset {
+    border: 1px solid #ccc;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 4px;
+}
+
+legend {
+    font-weight: bold;
+    color: #333;
+    padding: 0 10px;
+}
+
+.campo {
+    margin-bottom: 15px;
+    display: inline-block;
+    width: 48%; /* Dos campos por línea */
+    vertical-align: top;
+}
+
+.campo.full-width {
+    width: 100%;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+input[type="text"], input[type="date"], input[type="number"], input[type="email"], input[type="tel"], textarea {
+    width: 95%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+/* Estilos de validación */
+input:required:invalid, textarea:required:invalid {
+    border: 2px solid #ff4d4d;
+}
+
+.error-message {
+    color: #ff4d4d;
+    font-size: 0.85em;
+    margin-top: 3px;
+    height: 1.2em;
+}
+
+.nav-buttons {
+    text-align: right;
+    margin-top: 20px;
+}
+
+.btn-siguiente, .btn-anterior, #btn-enviar {
+    padding: 10px 20px;
+    margin-left: 10px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-siguiente {
+    background-color: #007bff;
+    color: white;
+}
+
+.btn-anterior {
+    background-color: #6c757d;
+    color: white;
+}
+
+/* ==== HOJA 10 y 11 (IPDMUV-R / Violencia en pareja) ==== */
+.sn-table th, 
+.sn-table td,
+.table-hoja7 th, 
+.table-hoja7 td {
+  text-align: center;
+  vertical-align: middle;
+  font-size: 15px;
+}
+
+.sn-table td:first-child,
+.table-hoja7 td:first-child {
+  text-align: left;
+}
+
+.sn-table input[type="radio"],
+.table-hoja7 input[type="radio"] {
+  transform: scale(1.2);
+  cursor: pointer;
+}
+
+.card-header h1 {
+  color: var(--morado);
+}
+
+.card-body p.small {
+  color: #555;
+}

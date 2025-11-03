@@ -1,0 +1,1536 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solicitud de Consulta - Elige Hoy, AE. Psicólogos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* Estilos CSS para la firma y el formulario */
+        #signatureCanvas {
+            border: 1px solid #dee2e6;
+            cursor: crosshair;
+            margin-top: 5px;
+            touch-action: none; 
+        }
+        .policy-list {
+            padding-left: 20px;
+            margin-bottom: 0;
+        }
+        .policy-list li {
+            margin-bottom: 10px;
+        }
+        .tab-pane {
+            padding-top: 20px;
+        }
+        /* Estilo para las tablas de la escala (IPDE, Hoja 6) */
+        .ipde-table th, .ipde-table td, .sn-table th, .sn-table td {
+            vertical-align: middle;
+            padding: 8px;
+            border: 1px solid #dee2e6;
+        }
+        .ipde-table th:first-child, .ipde-table td:first-child,
+        .sn-table th:first-child, .sn-table td:first-child {
+            width: 70%;
+        }
+        .ipde-table th:nth-child(2), .ipde-table th:nth-child(3),
+        .ipde-table td:nth-child(2), .ipde-table td:nth-child(3),
+        .sn-table th:nth-child(2), .sn-table th:nth-child(3),
+        .sn-table td:nth-child(2), .sn-table td:nth-child(3) {
+            width: 15%;
+            text-align: center;
+        }
+        .ipde-table input[type="checkbox"], .sn-table input[type="checkbox"] {
+            transform: scale(1.5); 
+        }
+
+        /* Estilos para HARS, ZUNG y BIS-11 */
+        .test-table th, .test-table td {
+            vertical-align: middle;
+            text-align: center;
+            padding: 5px;
+            font-size: 0.9em;
+        }
+        .test-table th:first-child, .test-table td:first-child {
+            text-align: left;
+            width: 50%;
+        }
+        .test-table label {
+            margin: 0;
+            cursor: pointer;
+            padding: 0 5px;
+        }
+        .test-table input[type="radio"] {
+            transform: scale(1.3);
+        }
+
+        .table-bis11 th, .table-bis11 td, .table-hoja7 th, .table-hoja7 td, .table-hoja8 th, .table-hoja8 td {
+            vertical-align: middle;
+            text-align: center;
+            padding: 5px;
+            font-size: 0.8em;
+        }
+        .table-bis11 th:first-child, .table-bis11 td:first-child, 
+        .table-hoja7 th:first-child, .table-hoja7 td:first-child,
+        .table-hoja8 th:first-child, .table-hoja8 td:first-child {
+            text-align: left;
+            width: 40%;
+        }
+        .table-hoja7 .small-header th:nth-child(n+2) {
+            padding-top: 1px;
+            padding-bottom: 1px;
+            font-size: 0.75em;
+        }
+        .invalid-row {
+            background-color: #f8d7da !important;
+        }
+
+        /* Título principal */
+        
+        .h3.fw-bold.mb-0 {
+            color: #522c84;          /* morado de tu marca */
+        }
+        
+        /* Subtítulo */
+        .h5.mt-2 {
+            color: #7a58b0;          /* un morado más claro */
+            letter-spacing: .02em;   /* opcional, para que se vea más prolijo */
+}
+
+    </style>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10 col-md-12">
+
+            <ul class="nav nav-tabs" id="myTab" role="tablist">
+                <li class="nav-item" role="presentation"><button class="nav-link active" id="tab-page1" data-bs-toggle="tab" data-bs-target="#page1" type="button" role="tab" aria-controls="page1" aria-selected="true" disabled>Hoja 1</button></li>
+                <li class="nav-item" role="presentation"><button class="nav-link" id="tab-page2" data-bs-toggle="tab" data-bs-target="#page2" type="button" role="tab" aria-controls="page2" aria-selected="false" disabled>Hoja 2</button></li>
+                <li class="nav-item" role="presentation"><button class="nav-link" id="tab-page3" data-bs-toggle="tab" data-bs-target="#page3" type="button" role="tab" aria-controls="page3" aria-selected="false" disabled>Hoja 3 (IPDE)</button></li>
+                <li class="nav-item" role="presentation"><button class="nav-link" id="tab-page4" data-bs-toggle="tab" data-bs-target="#page4" type="button" role="tab" aria-controls="page4" aria-selected="false" disabled>Hoja 4 (HARS)</button></li>
+                <li class="nav-item" role="presentation"><button class="nav-link" id="tab-page5" data-bs-toggle="tab" data-bs-target="#page5" type="button" role="tab" aria-controls="page5" aria-selected="false" disabled>Hoja 5 (ZUNG)</button></li>
+                <li class="nav-item" role="presentation"><button class="nav-link" id="tab-page6" data-bs-toggle="tab" data-bs-target="#page6" type="button" role="tab" aria-controls="page6" aria-selected="false" disabled>Hoja 6 (BIS-11)</button></li>
+                <li class="nav-item" role="presentation"><button class="nav-link" id="tab-page7" data-bs-toggle="tab" data-bs-target="#page7" type="button" role="tab" aria-controls="page7" aria-selected="false" disabled>Hoja 7 (SPIN/OAS)</button></li>
+                <li class="nav-item" role="presentation"><button class="nav-link" id="tab-page8" data-bs-toggle="tab" data-bs-target="#page8" type="button" role="tab" aria-controls="page8" aria-selected="false" disabled>Hoja 8 (Sociopatía)</button></li>
+                <li class="nav-item" role="presentation"><button class="nav-link" id="tab-page9" data-bs-toggle="tab" data-bs-target="#page9" type="button" role="tab" aria-controls="page9" aria-selected="false" disabled>Hoja 9 ()</button></li>
+                <li class="nav-item" role="presentation"><button class="nav-link" id="tab-page10" data-bs-toggle="tab" data-bs-target="#page10" type="button" role="tab" aria-controls="page10" aria-selected="false" disabled>Hoja 10 (IPDMUV-R)</button></li>
+                <li class="nav-item" role="presentation"><button class="nav-link" id="tab-page11" data-bs-toggle="tab" data-bs-target="#page11" type="button" role="tab" aria-controls="page11" aria-selected="false" disabled>Hoja 11 (Violencia en pareja)</button></li>
+            </ul>
+
+            <form id="consulta-form" class="needs-validation" novalidate>
+                <div class="tab-content" id="myTabContent">
+                    
+                    <div class="tab-pane fade show active" id="page1" role="tabpanel" aria-labelledby="tab-page1">
+                        <div class="card p-4 shadow-sm mb-4">
+                            <div class="card-header text-center bg-white border-bottom">
+                                <h1 class="h3 fw-bold mb-0">Psicólogos Elige Hoy, AE.</h1>
+                                <h2 class="h5 mt-2">SOLICITUD DE CONSULTA INICIAL</h2>
+                            </div>
+                            <div class="card-body">
+                                <p class="text-muted small">Nota: Todos los datos proporcionados son estrictamente confidenciales.</p>
+                                
+                                <div class="row g-3">
+                                    <div class="row border-bottom pb-3 mb-3">
+                                        <div class="col-md-8">
+                                            <label for="nombre" class="form-label">Nombre:</label>
+                                            <input type="text" class="form-control" id="nombre" name="Nombre" required>
+                                            <div class="invalid-feedback">Por favor, ingresa tu nombre.</div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label for="fecha" class="form-label">Fecha:</label>
+                                            <input type="date" class="form-control" id="fecha" name="Fecha" required>
+                                            <div class="invalid-feedback">Por favor, selecciona una fecha.</div>
+                                        </div>
+                                        <div class="col-md-6 mt-3">
+                                            <label for="tutor" class="form-label">En caso de ser Menor de edad presentar INE del Padre o Tutor. Nombre del Menor:</label>
+                                            <input type="text" class="form-control" id="tutor" name="Nombre del Menor (Tutor)">
+                                        </div>
+                                        <div class="col-md-3 mt-3">
+                                            <label for="escolaridad" class="form-label">Escolaridad:</label>
+                                            <input type="text" class="form-control" id="escolaridad" name="Escolaridad" required>
+                                            <div class="invalid-feedback">Este campo es obligatorio.</div>
+                                        </div>
+                                        <div class="col-md-3 mt-3">
+                                            <label for="edad" class="form-label">Edad:</label>
+                                            <input type="number" class="form-control" id="edad" name="Edad" min="0" max="150" step="1" required>
+                                            <div class="invalid-feedback">Por favor, ingresa una edad válida (solo números).</div>
+                                        </div>
+                                        <div class="col-md-4 mt-3">
+                                            <label for="estadoCivil" class="form-label">Estado Civil:</label>
+                                            <input type="text" class="form-control" id="estadoCivil" name="Estado Civil" required>
+                                            <div class="invalid-feedback">Este campo es obligatorio.</div>
+                                        </div>
+                                        <div class="col-md-4 mt-3">
+                                            <label for="religion" class="form-label">Religión:</label>
+                                            <input type="text" class="form-control" id="religion" name="Religión">
+                                        </div>
+                                        <div class="col-md-4 mt-3">
+                                            <label for="celular" class="form-label">No. Celular y particular:</label>
+                                            <input type="tel" class="form-control" id="celular" name="No. Celular" pattern="[0-9]{10}" required>
+                                            <div class="invalid-feedback">Por favor, ingresa un número de 10 dígitos (solo números).</div>
+                                        </div>
+                                        <div class="col-md-6 mt-3">
+                                            <label for="lugarNacimiento" class="form-label">Lugar y fecha de nacimiento:</label>
+                                            <input type="text" class="form-control" id="lugarNacimiento" name="Lugar y fecha de nacimiento" required placeholder="Ej: Toluca, 15/03/1990">
+                                            <div class="invalid-feedback">Este campo es obligatorio.</div>
+                                        </div>
+                                        <div class="col-md-3 mt-3">
+                                            <label for="referencia1" class="form-label">Referencia 1:</label>
+                                            <input type="text" class="form-control" id="referencia1" name="Referencia 1">
+                                        </div>
+                                        <div class="col-md-3 mt-3">
+                                            <label for="referencia2" class="form-label">Referencia 2:</label>
+                                            <input type="text" class="form-control" id="referencia2" name="Referencia 2">
+                                        </div>
+                                        <div class="col-12 mt-3">
+                                            <label for="ocupacion" class="form-label">Ocupación:</label>
+                                            <input type="text" class="form-control" id="ocupacion" name="Ocupación" required>
+                                            <div class="invalid-feedback">Este campo es obligatorio.</div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row border-bottom pb-3 mb-3">
+                                        <h4 class="h6 text-muted mt-4">Información Familiar</h4>
+                                        <div class="col-12 mt-2">
+                                            <label for="padres" class="form-label">Nombre, edad, escolaridad y ocupación de los padres (si ya fallecieron, indicar la causa):</label>
+                                            <textarea class="form-control" id="padres" name="Datos Padres" rows="2"></textarea>
+                                        </div>
+                                        <div class="col-12 mt-3">
+                                            <label for="hijos" class="form-label">Nombre, edad, escolaridad y ocupación de los hijos (si ya fallecieron, indicar la causa):</label>
+                                            <textarea class="form-control" id="hijos" name="Datos Hijos" rows="2"></textarea>
+                                        </div>
+                                        <div class="col-12 mt-3">
+                                            <label for="conyuges" class="form-label">Nombre, edad, escolaridad y ocupación de los cónyuges (si ya fallecieron, indicar la causa):</label>
+                                            <textarea class="form-control" id="conyuges" name="Datos Cónyuges" rows="2"></textarea>
+                                        </div>
+                                        <div class="col-12 mt-3">
+                                            <label for="hermanos" class="form-label">Nombre, edad, escolaridad y ocupación de los hermanos (si ya fallecieron, indicar la causa):</label>
+                                            <textarea class="form-control" id="hermanos" name="Datos Hermanos" rows="2"></textarea>
+                                        </div>
+                                    </div>
+                    
+                                    <div class="row pb-3 mb-3">
+                                        <div class="col-md-6">
+                                            <label for="recomendadoPor" class="form-label">Recomendado por:</label>
+                                            <input type="text" class="form-control" id="recomendadoPor" name="Recomendado por">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="motivoConsulta" class="form-label">Motivo de consulta:</label>
+                                            <input type="text" class="form-control" id="motivoConsulta" name="Motivo de consulta" required>
+                                            <div class="invalid-feedback">Este campo es obligatorio.</div>
+                                        </div>
+                                        
+                                        <div class="col-12 mt-4">
+                                            <h4 class="h6">TRATAMIENTO SOLICITADO:</h4>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" value="Psicoterapia Individual (40 MINUTOS)" id="psicoterapiaIndividual" name="Tratamiento Solicitado[]">
+                                                <label class="form-check-label" for="psicoterapiaIndividual">PSICOTERAPIA INDIVIDUAL</label>
+                                                <span class="ms-3 text-muted">(40 MINUTOS)</span>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" value="Psicoterapia de Pareja (40 MINUTOS)" id="psicoterapiaPareja" name="Tratamiento Solicitado[]">
+                                                <label class="form-check-label" for="psicoterapiaPareja">PSICOTERAPIA DE PAREJA</label>
+                                                <span class="ms-3 text-muted">(40 MINUTOS)</span>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" value="Psicoterapia Familiar (40 MINUTOS)" id="psicoterapiaFamiliar" name="Tratamiento Solicitado[]">
+                                                <label class="form-check-label" for="psicoterapiaFamiliar">PSICOTERAPIA FAMILIAR</label>
+                                                <span class="ms-3 text-muted">(40 MINUTOS)</span>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" value="Psicoterapia en Grupo (40 MINUTOS)" id="psicoterapiaGrupo" name="Tratamiento Solicitado[]">
+                                                <label class="form-check-label" for="psicoterapiaGrupo">PSICOTERAPIA EN GRUPO</label>
+                                                <span class="ms-3 text-muted">(40 MINUTOS)</span>
+                                            </div>
+                                            <div class="form-check">
+                                                <input type="checkbox" value="Entrenador Personal Fitness (40 MINUTOS)" id="entrenadorPersonal" name="Tratamiento Solicitado[]">
+                                                <label class="form-check-label" for="entrenadorPersonal">ENTRENADOR PERSONAL FITNESS</label>
+                                                <span class="ms-3 text-muted">(40 MINUTOS)</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-12 text-center mt-4">
+                                    <button class="btn btn-primary" type="button" id="nextPage1">Siguiente (Hoja 2)</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-pane fade" id="page2" role="tabpanel" aria-labelledby="tab-page2">
+                        <div class="card p-4 shadow-sm mb-4">
+                            <div class="card-header text-center bg-white border-bottom">
+                                <h1 class="h3 fw-bold mb-0">Elige Hoy, AE. Psicólogos</h1>
+                                <h2 class="h5 mt-2">ACUERDOS Y POLÍTICAS DE LA EMPRESA.</h2>
+                            </div>
+                            <div class="card-body">
+                                <ol class="policy-list">
+                                    <li>Usted está acudiendo a un <strong>Servicio Privado de Atención en Salud Mental</strong>: problemas emocionales, enfermedades del sistema nervioso, psicoterapia individual, de pareja, familiar y grupal.</li>
+                                    <li>El motivo de su consulta es estrictamente <strong>CONFIDENCIAL</strong>.</li>
+                                    <li>Los honorarios se asignan personalmente y varían dependiendo del tipo de tratamiento solicitado.</li>
+                                    <li>La duración sugerida del compromiso terapéutico es de <strong>12 a 15 sesiones como mínimo</strong>, una sesión por semana de <strong>40 min</strong>.</li>
+                                    <li>En <strong>Elige Hoy, AE Psicólogos</strong> algunos de nuestros valores se basan en compromiso, responsabilidad y estricta formalidad en el tratamiento psicoterapéutico por lo cual es importante lo siguiente:
+                                        <ol type="a">
+                                            <li><strong>Toda consulta previamente agendada a la cual NO ASISTA, CAUSA HONORARIOS DEL TOTAL DEL COSTO DE LA CONSULTA.</strong> Se permite realizar cancelaciones y modificación de su cita con <strong>48 horas de anticipación</strong>. NO se podrá re-agendar o cancelar dos ocasiones consecutivas dentro de un mismo mes.</li>
+                                            <li>Las cancelaciones o inasistencias el mismo día, se deberán cubrir al **100% del costo**, sin excepción alguna, por respeto al tiempo de su terapeuta.</li>
+                                            <li>Si usted llega tarde a la sesión, solo podrá tomar el tiempo restante de la misma y en el caso de los terapeutas se podrán retrasar 10 minutos por cualquier eventualidad en la sesión con antelación y el tiempo se le repondrá en su totalidad cubriendo los 40 min. De su sesión.</li>
+                                        </ol>
+                                    </li>
+                                    <li>Se suplica su puntualidad, de igual manera, si su consulta se retrasa unos minutos, su terapeuta la concluirá cuando se cumpla el tiempo previamente acordado.</li>
+                                    <li>Se sugiere discreción sobre la temática de su consulta o tratamiento, su impresión diagnóstica se envía a su correo o WhatsApp, la cual deberá ser estrictamente confidencial y será de su más estricta responsabilidad, a menos que se decida lo contrario con su psicoterapeuta. Si decide platicar con otros su intimidad queda bajo su responsabilidad.</li>
+                                    <li>Se adquiere un compromiso estricto con su terapia y psicoterapeuta tratante en cuanto a la observación de las normas. En caso de incumplimiento de las mismas, nos reservamos la decisión de la baja del tratamiento.</li>
+                                    <li>No se garantizarán resultados en el tratamiento si se suspende, deserta, es inconsistente o no sigue indicaciones sugeridas por su terapeuta.</li>
+                                    <li>Se prohíbe acudir con niños menores de 10 años al consultorio, tanto por no ser conveniente que se enteren del contenido de la terapia como por no tener personal en nuestra área física que se pueda dedicar a cuidarlos, excepto cuando acuden a consulta.</li>
+                                    <li>La persona que sea sorprendida dañando el mobiliario de cualquier área del centro será merecedora de sanciones civiles, penales o administrativas y se cobrará el costo de este al **100%**.</li>
+                                    <li>En caso de decidir suspender su asistencia al tratamiento, favor de avisar con antelación a su terapeuta o al área de recepción para no acumular consultas no pagadas.</li>
+                                    <li>En caso de padecer algún tipo de enfermedad o lesión severa, favor de informar al Coach y continuar con su tratamiento médico, sin excepción alguna.</li>
+                                </ol>
+
+                                <div class="row mt-5">
+                                    <div class="col-md-5">
+                                        <label for="nombreCompleto2" class="form-label">NOMBRE COMPLETO:</label>
+                                        <input type="text" class="form-control" id="nombreCompleto2" name="Nombre Completo (Políticas)" readonly>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label for="fecha2" class="form-label">FECHA:</label>
+                                        <input type="text" class="form-control" id="fecha2" name="Fecha (Políticas)" readonly>
+                                    </div>
+                                    <div class="col-md-4 text-center">
+                                        <label class="form-label">FIRMA DE ENTERADO</label>
+                                        <canvas id="signatureCanvas" width="250" height="100"></canvas>
+                                        <button type="button" class="btn btn-sm btn-outline-secondary mt-2" id="clearSignature">Borrar Firma</button>
+                                        <input type="hidden" id="signatureInput" name="Firma Digital" required>
+                                        <div class="invalid-feedback d-block" id="signature-feedback">
+                                            Es necesario firmar para continuar.
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-12 mt-4 small text-muted">
+                                        <p class="mb-0"><strong>Calle Olmo No. 129, Colonia Ciprés.</strong></p>
+                                        <p class="mb-0"><strong>Toluca de Lerdo, México. CP. 50120</strong></p>
+                                        <p class="mb-0"><strong>Citas: 7291797345 / 7229183477</strong></p>
+                                    </div>
+
+                                </div>
+                                
+                                <div class="row justify-content-between mt-4">
+                                    <div class="col-6">
+                                        <button class="btn btn-secondary" type="button" id="prevPage2">Anterior (Hoja 1)</button>
+                                    </div>
+                                    <div class="col-6 text-end">
+                                        <button class="btn btn-primary" type="button" id="nextPage2">Siguiente (Hoja 3 IPDE)</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="page3" role="tabpanel" aria-labelledby="tab-page3">
+                        <div class="card p-4 shadow-sm mb-4">
+                            <div class="card-header text-center bg-white border-bottom">
+                                <h1 class="h3 fw-bold mb-0">ESCALA INTERNACIONAL DE TRASTORNOS DE PERSONALIDAD (I.P.D.E.)</h1>
+                                <h2 class="h6 mt-2">(International Personality Disorder Examination, IPDE)</h2>
+                            </div>
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <label for="ipdeNombre" class="form-label">Nombre:</label>
+                                    <input type="text" class="form-control" id="ipdeNombre" readonly value="">
+                                </div>
+                                <p class="small">
+                                    **Instrucciones:** Si está de acuerdo con una frase o piensa que describe su forma de ser, **RELLENE EL ESPACIO CON UNA "X"** correspondiente a la letra <strong>"V"</strong> (Verdadero). Por si el contrario la frase no refleja ni caracteriza su forma de ser, **RELLENE EL ESPACIO CON UNA "X"** de la letra <strong>"F"</strong> (Falso).
+                                    <br>Procure responder a todas las frases, aunque no esté totalmente seguro. Es mejor contestar a todas, pero si no es capaz de decidirse, debe rellenar el espacio de la letra <strong>F</strong> (Falso).
+                                    <br>Si se equivoca o quiere cambiar alguna respuesta, borre primero la respuesta equivocada y luego rellene el otro espacio.
+                                </p>
+                                
+                                <h4 class="h6 text-center mt-4 fw-bold">GRACIAS POR SU COLABORACIÓN. TODA LA INFORMACIÓN SERÁ UTILIZADA DE FORMA PRIVADA Y CONFIDENCIAL</h4>
+
+                                <table class="table table-bordered ipde-table mt-4">
+                                    <thead>
+                                        <tr class="table-light">
+                                            <th class="text-start">PREGUNTA</th>
+                                            <th class="text-center">Verdadero (V)</th>
+                                            <th class="text-center">Falso (F)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="ipde-questions-body">
+                                        </tbody>
+                                </table>
+
+
+                                <div class="row justify-content-between mt-4">
+                                    <div class="col-6">
+                                        <button class="btn btn-secondary" type="button" id="prevPage3">Anterior (Hoja 2)</button>
+                                    </div>
+                                    <div class="col-6 text-end">
+                                        <button class="btn btn-primary" type="button" id="nextPage3">Siguiente (Hoja 4 HARS)</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-pane fade" id="page4" role="tabpanel" aria-labelledby="tab-page4">
+                        <div class="card p-4 shadow-sm mb-4">
+                            <div class="card-header text-center bg-white border-bottom">
+                                <h1 class="h3 fw-bold mb-0">ESCALA HAMILTON DE ANSIEDAD (HARS)</h1>
+                                <h2 class="h6 mt-2">(Hamilton Anxiety Rating Scale, HARS)</h2>
+                            </div>
+                            <div class="card-body">
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <label for="harsNombre" class="form-label">Nombre:</label>
+                                        <input type="text" class="form-control" id="harsNombre" readonly value="">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="harsGrupo" class="form-label">Grupo asignado:</label>
+                                        <input type="text" class="form-control" id="harsGrupo" name="HARS_Grupo">
+                                    </div>
+                                </div>
+
+                                <p class="small">
+                                    **Instrucciones:** Encierre en un círculo la opción que más se acerque a su manera de reaccionar y subraye el síntoma predominante
+                                </p>
+                               
+                                <table class="table table-bordered test-table mt-4">
+                                    <thead>
+                                        <tr class="table-light">
+                                            <th class="text-start">Ítems</th>
+                                            <th>Nunca (0)</th>
+                                            <th>Casi nunca (1)</th>
+                                            <th>A veces (2)</th>
+                                            <th>Casi siempre (3)</th>
+                                            <th>Siempre (4)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="hars-questions">
+                                        <tr><td>1. Humor ansioso<br><span class="small">(inquietud, espera de lo peor, aprensión, anticipación temerosa, irritabilidad)</span></td><td><input type="radio" name="HARS_1" value="0" required><br>0</td><td><input type="radio" name="HARS_1" value="1"><br>1</td><td><input type="radio" name="HARS_1" value="2"><br>2</td><td><input type="radio" name="HARS_1" value="3"><br>3</td><td><input type="radio" name="HARS_1" value="4"><br>4</td></tr>
+                                        <tr><td>2. Tensión<br><span class="small">(sensación de tensión, fatigabilidad, imposibilidad de relajarse, llanto fácil, temblor, sensación de no poder quedarse en un lugar)</span></td><td><input type="radio" name="HARS_2" value="0" required><br>0</td><td><input type="radio" name="HARS_2" value="1"><br>1</td><td><input type="radio" name="HARS_2" value="2"><br>2</td><td><input type="radio" name="HARS_2" value="3"><br>3</td><td><input type="radio" name="HARS_2" value="4"><br>4</td></tr>
+                                        <tr><td>3. Miedo<br><span class="small">(a la oscuridad, a gente desconocida, a quedarse solo, a los animales grandes, a las multitudes, al agua, a los insectos, a la sangre, al encierro)</span></td><td><input type="radio" name="HARS_3" value="0" required><br>0</td><td><input type="radio" name="HARS_3" value="1"><br>1</td><td><input type="radio" name="HARS_3" value="2"><br>2</td><td><input type="radio" name="HARS_3" value="3"><br>3</td><td><input type="radio" name="HARS_3" value="4"><br>4</td></tr>
+                                        <tr><td>4. Insomnio<br><span class="small">(dificultad para conciliar el sueño, sueño interrumpido, cansancio al despertar, pesadillas, terrores nocturnos)</span></td><td><input type="radio" name="HARS_4" value="0" required><br>0</td><td><input type="radio" name="HARS_4" value="1"><br>1</td><td><input type="radio" name="HARS_4" value="2"><br>2</td><td><input type="radio" name="HARS_4" value="3"><br>3</td><td><input type="radio" name="HARS_4" value="4"><br>4</td></tr>
+                                        <tr><td>5. Funciones Intelectuales<br><span class="small">(dificultad de concentración, mala memoria, varios pensamientos a la vez, falta de atención, fácil distracción)</span></td><td><input type="radio" name="HARS_5" value="0" required><br>0</td><td><input type="radio" name="HARS_5" value="1"><br>1</td><td><input type="radio" name="HARS_5" value="2"><br>2</td><td><input type="radio" name="HARS_5" value="3"><br>3</td><td><input type="radio" name="HARS_5" value="4"><br>4</td></tr>
+                                        <tr><td>6. Humor deprimido<br><span class="small">(falta de interés, no disfruta con otros pasatiempos, depresión, despertar precoz, variaciones del humor a lo largo del día)</span></td><td><input type="radio" name="HARS_6" value="0" required><br>0</td><td><input type="radio" name="HARS_6" value="1"><br>1</td><td><input type="radio" name="HARS_6" value="2"><br>2</td><td><input type="radio" name="HARS_6" value="3"><br>3</td><td><input type="radio" name="HARS_6" value="4"><br>4</td></tr>
+                                        <tr><td>7. Síntomas somáticos generales (musculares)<br><span class="small">(dolores y molestias musculares, rigidez muscular, calambres, rechinar de dientes, voz poco firme o insegura)</span></td><td><input type="radio" name="HARS_7" value="0" required><br>0</td><td><input type="radio" name="HARS_7" value="1"><br>1</td><td><input type="radio" name="HARS_7" value="2"><br>2</td><td><input type="radio" name="HARS_7" value="3"><br>3</td><td><input type="radio" name="HARS_7" value="4"><br>4</td></tr>
+                                        <tr><td>8. Síntomas somáticos generales (sensoriales)<br><span class="small">(zumbidos de oídos, visión borrosa, escalofríos, sensación de debilidad, sensación de cosquilleo)</span></td><td><input type="radio" name="HARS_8" value="0" required><br>0</td><td><input type="radio" name="HARS_8" value="1"><br>1</td><td><input type="radio" name="HARS_8" value="2"><br>2</td><td><input type="radio" name="HARS_8" value="3"><br>3</td><td><input type="radio" name="HARS_8" value="4"><br>4</td></tr>
+                                        <tr><td>9. Síntomas cardiovasculares<br><span class="small">(sensación de que el corazón late muy fuerte y se sale del pecho, palpitaciones, dolores en el pecho)</span></td><td><input type="radio" name="HARS_9" value="0" required><br>0</td><td><input type="radio" name="HARS_9" value="1"><br>1</td><td><input type="radio" name="HARS_9" value="2"><br>2</td><td><input type="radio" name="HARS_9" value="3"><br>3</td><td><input type="radio" name="HARS_9" value="4"><br>4</td></tr>
+                                        <tr><td>10. Síntomas respiratorios<br><span class="small">(sensación de opresión en el pecho, sensación de ahogo, suspiros, falta de aire, dificultad para respirar)</span></td><td><input type="radio" name="HARS_10" value="0" required><br>0</td><td><input type="radio" name="HARS_10" value="1"><br>1</td><td><input type="radio" name="HARS_10" value="2"><br>2</td><td><input type="radio" name="HARS_10" value="3"><br>3</td><td><input type="radio" name="HARS_10" value="4"><br>4</td></tr>
+                                        <tr><td>11. Síntomas gastrointestinales<br><span class="small">(dificultad para pasar el alimento, "gases", dolor antes o después de comer, sensación de ardor, distensión abdominal, náuseas, vómito, sensación de estómago vacío, cólicos abdominales, diarrea, estreñimiento)</span></td><td><input type="radio" name="HARS_11" value="0" required><br>0</td><td><input type="radio" name="HARS_11" value="1"><br>1</td><td><input type="radio" name="HARS_11" value="2"><br>2</td><td><input type="radio" name="HARS_11" value="3"><br>3</td><td><input type="radio" name="HARS_11" value="4"><br>4</td></tr>
+                                        <tr><td>12. Síntomas genitourinarios<br><span class="small">(urgencia por orinar, eyaculación precoz, menstruación)</span></td><td><input type="radio" name="HARS_12" value="0" required><br>0</td><td><input type="radio" name="HARS_12" value="1"><br>1</td><td><input type="radio" name="HARS_12" value="2"><br>2</td><td><input type="radio" name="HARS_12" value="3"><br>3</td><td><input type="radio" name="HARS_12" value="4"><br>4</td></tr>
+                                        <tr><td>13. Síntomas del sistema nervioso autónomo<br><span class="small">(sequedad de boca, enrojecimiento, palidez, sudoración excesiva, vértigo, mareo, dolor de cabeza por "nervios", movimiento de piernas)</span></td><td><input type="radio" name="HARS_13" value="0" required><br>0</td><td><input type="radio" name="HARS_13" value="1"><br>1</td><td><input type="radio" name="HARS_13" value="2"><br>2</td><td><input type="radio" name="HARS_13" value="3"><br>3</td><td><input type="radio" name="HARS_13" value="4"><br>4</td></tr>
+                                        <tr><td>14. Comportamiento durante la entrevista<br><span class="small">General: el sujeto se muestra tenso, incómodo, agitación nerviosa de las manos, se frota los dedos, aprieta los labios, imposibilidad de estar quieto; voz tensa, temblorosa, respiración jadeante, palidez, facial; Fisiológico: traga saliva, eructa, sudoración, tics, hiperventilación, pupilas dilatadas.</span></td><td><input type="radio" name="HARS_14" value="0" required><br>0</td><td><input type="radio" name="HARS_14" value="1"><br>1</td><td><input type="radio" name="HARS_14" value="2"><br>2</td><td><input type="radio" name="HARS_14" value="3"><br>3</td><td><input type="radio" name="HARS_14" value="4"><br>4</td></tr>
+                                    </tbody>
+                                </table>
+ 
+                                <div class="row justify-content-between mt-4">
+                                    <div class="col-6">
+                                        <button class="btn btn-secondary" type="button" id="prevPage4">Anterior (Hoja 3 IPDE)</button>
+                                    </div>
+                                    <div class="col-6 text-end">
+                                        <button class="btn btn-primary" type="button" id="nextPage4">Siguiente (Hoja 5 ZUNG)</button>
+                                    </div>
+                                    <input type="hidden" id="harsTotalScore" name="HARS_Puntuacion_Total" value="0">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="page5" role="tabpanel" aria-labelledby="tab-page5">
+                        <div class="card p-4 shadow-sm mb-4">
+                            <div class="card-header text-center bg-white border-bottom">
+                                <h1 class="h3 fw-bold mb-0">ESCALA DE DEPRESIÓN DE ZUNG (SDS)</h1>
+                                <h2 class="h6 mt-2">(Self-rating Depression Scale - SDS)</h2>
+                            </div>
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <label for="zungNombre" class="form-label">Nombre:</label>
+                                    <input type="text" class="form-control" id="zungNombre" readonly value="">
+                                </div>
+                                <p class="small">
+                                    **Instrucciones:** Califica cada uno de los ítems de la siguiente tabla, eligiendo la opción que mejor describa cómo te has sentido **durante la última semana**.
+                                </p>
+                                <table class="table table-bordered test-table mt-4">
+                                    <thead>
+                                        <tr class="table-light">
+                                            <th class="text-start">Ítem</th>
+                                            <th>Nunca o casi nunca (1)</th>
+                                            <th>A veces (2)</th>
+                                            <th>Bastante veces (3)</th>
+                                            <th>Siempre o casi siempre (4)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="zung-sds-questions">
+                                        <tr><td>1. Me siento bajo de moral y triste.</td><td><input type="radio" name="ZUNG_1_SDS" value="1" required><br>1</td><td><input type="radio" name="ZUNG_1_SDS" value="2"><br>2</td><td><input type="radio" name="ZUNG_1_SDS" value="3"><br>3</td><td><input type="radio" name="ZUNG_1_SDS" value="4"><br>4</td></tr>
+                                        <tr><td>2. Por la mañana me encuentro mejor. (**Invertida**)</td><td><input type="radio" name="ZUNG_2_SDS" value="4" required><br>1</td><td><input type="radio" name="ZUNG_2_SDS" value="3"><br>2</td><td><input type="radio" name="ZUNG_2_SDS" value="2"><br>3</td><td><input type="radio" name="ZUNG_2_SDS" value="1"><br>4</td></tr>
+                                        <tr><td>3. Tengo accesos de llanto o ganas de llorar.</td><td><input type="radio" name="ZUNG_3_SDS" value="1" required><br>1</td><td><input type="radio" name="ZUNG_3_SDS" value="2"><br>2</td><td><input type="radio" name="ZUNG_3_SDS" value="3"><br>3</td><td><input type="radio" name="ZUNG_3_SDS" value="4"><br>4</td></tr>
+                                        <tr><td>4. Tengo dificultad para dormir.</td><td><input type="radio" name="ZUNG_4_SDS" value="1" required><br>1</td><td><input type="radio" name="ZUNG_4_SDS" value="2"><br>2</td><td><input type="radio" name="ZUNG_4_SDS" value="3"><br>3</td><td><input type="radio" name="ZUNG_4_SDS" value="4"><br>4</td></tr>
+                                        <tr><td>5. Puedo comer tanto como de costumbre. (**Invertida**)</td><td><input type="radio" name="ZUNG_5_SDS" value="4" required><br>1</td><td><input type="radio" name="ZUNG_5_SDS" value="3"><br>2</td><td><input type="radio" name="ZUNG_5_SDS" value="2"><br>3</td><td><input type="radio" name="ZUNG_5_SDS" value="1"><br>4</td></tr>
+                                        <tr><td>6. Sigo disfrutando de las relaciones sexuales. (**Invertida**)</td><td><input type="radio" name="ZUNG_6_SDS" value="4" required><br>1</td><td><input type="radio" name="ZUNG_6_SDS" value="3"><br>2</td><td><input type="radio" name="ZUNG_6_SDS" value="2"><br>3</td><td><input type="radio" name="ZUNG_6_SDS" value="1"><br>4</td></tr>
+                                        <tr><td>7. Noto que estoy perdiendo peso.</td><td><input type="radio" name="ZUNG_7_SDS" value="1" required><br>1</td><td><input type="radio" name="ZUNG_7_SDS" value="2"><br>2</td><td><input type="radio" name="ZUNG_7_SDS" value="3"><br>3</td><td><input type="radio" name="ZUNG_7_SDS" value="4"><br>4</td></tr>
+                                        <tr><td>8. Tengo dificultad para ir al baño (estreñimiento).</td><td><input type="radio" name="ZUNG_8_SDS" value="1" required><br>1</td><td><input type="radio" name="ZUNG_8_SDS" value="2"><br>2</td><td><input type="radio" name="ZUNG_8_SDS" value="3"><br>3</td><td><input type="radio" name="ZUNG_8_SDS" value="4"><br>4</td></tr>
+                                        <tr><td>9. Siento que mi corazón late más deprisa que de costumbre.</td><td><input type="radio" name="ZUNG_9_SDS" value="1" required><br>1</td><td><input type="radio" name="ZUNG_9_SDS" value="2"><br>2</td><td><input type="radio" name="ZUNG_9_SDS" value="3"><br>3</td><td><input type="radio" name="ZUNG_9_SDS" value="4"><br>4</td></tr>
+                                        <tr><td>10. Me canso sin motivo.</td><td><input type="radio" name="ZUNG_10_SDS" value="1" required><br>1</td><td><input type="radio" name="ZUNG_10_SDS" value="2"><br>2</td><td><input type="radio" name="ZUNG_10_SDS" value="3"><br>3</td><td><input type="radio" name="ZUNG_10_SDS" value="4"><br>4</td></tr>
+                                        <tr><td class="text-start" data-key="SDS_11">11. Mi mente está tan clara como antes. (**Invertida**)</td><td><input type="radio" name="ZUNG_11_SDS" value="4" required><br>1</td><td><input type="radio" name="ZUNG_11_SDS" value="3"><br>2</td><td><input type="radio" name="ZUNG_11_SDS" value="2"><br>3</td><td><input type="radio" name="ZUNG_11_SDS" value="1"><br>4</td></tr>
+                                        <tr><td class="text-start" data-key="SDS_12">12. Me resulta fácil hacer las cosas. (**Invertida**)</td><td><input type="radio" name="ZUNG_12_SDS" value="4" required><br>1</td><td><input type="radio" name="ZUNG_12_SDS" value="3"><br>2</td><td><input type="radio" name="ZUNG_12_SDS" value="2"><br>3</td><td><input type="radio" name="ZUNG_12_SDS" value="1"><br>4</td></tr>
+                                        <tr><td class="text-start" data-key="SDS_13">13. Me siento inquieto y no puedo parar quieto.</td><td><input type="radio" name="ZUNG_13_SDS" value="1" required><br>1</td><td><input type="radio" name="ZUNG_13_SDS" value="2"><br>2</td><td><input type="radio" name="ZUNG_13_SDS" value="3"><br>3</td><td><input type="radio" name="ZUNG_13_SDS" value="4"><br>4</td></tr>
+                                        <tr><td class="text-start" data-key="SDS_14">14. Tengo esperanza en el futuro. (**Invertida**)</td><td><input type="radio" name="ZUNG_14_SDS" value="4" required><br>1</td><td><input type="radio" name="ZUNG_14_SDS" value="3"><br>2</td><td><input type="radio" name="ZUNG_14_SDS" value="2"><br>3</td><td><input type="radio" name="ZUNG_14_SDS" value="1"><br>4</td></tr>
+                                        <tr><td class="text-start" data-key="SDS_15">15. Estoy más irritable de lo habitual.</td><td><input type="radio" name="ZUNG_15_SDS" value="1" required><br>1</td><td><input type="radio" name="ZUNG_15_SDS" value="2"><br>2</td><td><input type="radio" name="ZUNG_15_SDS" value="3"><br>3</td><td><input type="radio" name="ZUNG_15_SDS" value="4"><br>4</td></tr>
+                                        <tr><td class="text-start" data-key="SDS_16">16. Me es fácil tomar decisiones. (**Invertida**)</td><td><input type="radio" name="ZUNG_16_SDS" value="4" required><br>1</td><td><input type="radio" name="ZUNG_16_SDS" value="3"><br>2</td><td><input type="radio" name="ZUNG_16_SDS" value="2"><br>3</td><td><input type="radio" name="ZUNG_16_SDS" value="1"><br>4</td></tr>
+                                        <tr><td class="text-start" data-key="SDS_17">17. Siento que soy útil y me necesitan. (**Invertida**)</td><td><input type="radio" name="ZUNG_17_SDS" value="4" required><br>1</td><td><input type="radio" name="ZUNG_17_SDS" value="3"><br>2</td><td><input type="radio" name="ZUNG_17_SDS" value="2"><br>3</td><td><input type="radio" name="ZUNG_17_SDS" value="1"><br>4</td></tr>
+                                        <tr><td class="text-start" data-key="SDS_18">18. Mi vida está bastante llena. (**Invertida**)</td><td><input type="radio" name="ZUNG_18_SDS" value="4" required><br>1</td><td><input type="radio" name="ZUNG_18_SDS" value="3"><br>2</td><td><input type="radio" name="ZUNG_18_SDS" value="2"><br>3</td><td><input type="radio" name="ZUNG_18_SDS" value="1"><br>4</td></tr>
+                                        <tr><td class="text-start" data-key="SDS_19">19. Creo que los demás estarían mejor si yo muriese.</td><td><input type="radio" name="ZUNG_19_SDS" value="1" required><br>1</td><td><input type="radio" name="ZUNG_19_SDS" value="2"><br>2</td><td><input type="radio" name="ZUNG_19_SDS" value="3"><br>3</td><td><input type="radio" name="ZUNG_19_SDS" value="4"><br>4</td></tr>
+                                        <tr><td class="text-start" data-key="SDS_20">20. Sigo disfrutando con las cosas que hacía antes. (**Invertida**)</td><td><input type="radio" name="ZUNG_20_SDS" value="4" required><br>1</td><td><input type="radio" name="ZUNG_20_SDS" value="3"><br>2</td><td><input type="radio" name="ZUNG_20_SDS" value="2"><br>3</td><td><input type="radio" name="ZUNG_20_SDS" value="1"><br>4</td></tr>
+                                    </tbody>
+                                </table>
+
+                                <div class="row justify-content-between mt-4">
+                                    <div class="col-6">
+                                        <button class="btn btn-secondary" type="button" id="prevPage5">Anterior (Hoja 4 HARS)</button>
+                                    </div>
+                                    <div class="col-6 text-end">
+                                        <button class="btn btn-primary" type="button" id="nextPage5">Siguiente (Hoja 6 BIS-11)</button>
+                                    </div>
+                                    <input type="hidden" id="zungSDSTotalScore" name="ZUNG_SDS_Puntuacion_Total" value="0">
+                                    <input type="hidden" id="zungSASTotalScore" name="ZUNG_SAS_Puntuacion_Total" value="0">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="page6" role="tabpanel" aria-labelledby="tab-page6">
+                         <div class="card p-4 shadow-sm mb-4">
+                            <div class="card-header text-center bg-white border-bottom">
+                                <h1 class="h3 fw-bold mb-0">ESCALA DE IMPULSIVIDAD DE BARRATT (BIS-11)</h1>
+                                <h2 class="h6 mt-2">(Barratt Impulsiveness Scale)</h2>
+                            </div>
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <label for="bis11Nombre" class="form-label">Nombre:</label>
+                                    <input type="text" class="form-control" id="bis11Nombre" readonly value="">
+                                </div>
+                                <p class="small">
+                                    **Instrucciones:** Responde rápida y honestamente. Encierra en un círculo la opción que considere se acerca más a su manera de reaccionar.
+                                    <br>**Valores de respuesta:** Nunca (0), A veces (1), Casi siempre (3), Siempre (4).
+                                </p>
+                                
+                                <table class="table table-bordered test-table table-bis11 mt-4">
+                                    <thead>
+                                        <tr class="table-light">
+                                            <th class="text-start">Rasgo</th>
+                                            <th>Nunca (0)</th>
+                                            <th>A veces (1)</th>
+                                            <th>Casi siempre (3)</th>
+                                            <th>Siempre (4)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="bis11-questions">
+                                        <tr><td class="text-start" data-key="BIS_1">1. Planifico mis tareas con cuidado (Inversa)</td><td><input type="radio" name="BIS_1" value="4" required><br>0</td><td><input type="radio" name="BIS_1" value="3"><br>1</td><td><input type="radio" name="BIS_1" value="2"><br>3</td><td><input type="radio" name="BIS_1" value="1"><br>4</td></tr>
+                                        <tr><td class="text-start" data-key="BIS_2">2. Hago las cosas sin pensarlas (Directa)</td><td><input type="radio" name="BIS_2" value="1" required><br>0</td><td><input type="radio" name="BIS_2" value="2"><br>1</td><td><input type="radio" name="BIS_2" value="3"><br>3</td><td><input type="radio" name="BIS_2" value="4"><br>4</td></tr>
+                                        <tr><td class="text-start" data-key="BIS_3">3. Casi nunca me tomo las cosas a pecho (no me perturbo con facilidad) (Inversa)</td><td><input type="radio" name="BIS_3" value="4" required><br>0</td><td><input type="radio" name="BIS_3" value="3"><br>1</td><td><input type="radio" name="BIS_3" value="2"><br>3</td><td><input type="radio" name="BIS_3" value="1"><br>4</td></tr>
+                                        <tr><td class="text-start" data-key="BIS_4">4. Mis pensamientos pueden tener gran velocidad (Directa)</td><td><input type="radio" name="BIS_4" value="1" required><br>0</td><td><input type="radio" name="BIS_4" value="2"><br>1</td><td><input type="radio" name="BIS_4" value="3"><br>3</td><td><input type="radio" name="BIS_4" value="4"><br>4</td></tr>
+                                        <tr><td class="text-start" data-key="BIS_5">5. Planifico mis viajes con antelación (Inversa)</td><td><input type="radio" name="BIS_5" value="4" required><br>0</td><td><input type="radio" name="BIS_5" value="3"><br>1</td><td><input type="radio" name="BIS_5" value="2"><br>3</td><td><input type="radio" name="BIS_5" value="1"><br>4</td></tr>
+                                        <tr><td class="text-start" data-key="BIS_6">6. Soy una persona con autocontrol (Inversa)</td><td><input type="radio" name="BIS_6" value="4" required><br>0</td><td><input type="radio" name="BIS_6" value="3"><br>1</td><td><input type="radio" name="BIS_6" value="2"><br>3</td><td><input type="radio" name="BIS_6" value="1"><br>4</td></tr>
+                                        <tr><td class="text-start" data-key="BIS_7">7. Me concentro con facilidad (se me hace fácil concentrarme) (Inversa)</td><td><input type="radio" name="BIS_7" value="4" required><br>0</td><td><input type="radio" name="BIS_7" value="3"><br>1</td><td><input type="radio" name="BIS_7" value="2"><br>3</td><td><input type="radio" name="BIS_7" value="1"><br>4</td></tr>
+                                        <tr><td class="text-start" data-key="BIS_8">8. Ahorro con regularidad (Inversa)</td><td><input type="radio" name="BIS_8" value="4" required><br>0</td><td><input type="radio" name="BIS_8" value="3"><br>1</td><td><input type="radio" name="BIS_8" value="2"><br>3</td><td><input type="radio" name="BIS_8" value="1"><br>4</td></tr>
+                                        <tr><td class="text-start" data-key="BIS_9">9. Se me hace difícil estar quieto/a por largos períodos de tiempo (Directa)</td><td><input type="radio" name="BIS_9" value="1" required><br>0</td><td><input type="radio" name="BIS_9" value="2"><br>1</td><td><input type="radio" name="BIS_9" value="3"><br>3</td><td><input type="radio" name="BIS_9" value="4"><br>4</td></tr>
+                                        <tr><td class="text-start" data-key="BIS_10">10. Pienso las cosas cuidadosamente (Inversa)</td><td><input type="radio" name="BIS_10" value="4" required><br>0</td><td><input type="radio" name="BIS_10" value="3"><br>1</td><td><input type="radio" name="BIS_10" value="2"><br>3</td><td><input type="radio" name="BIS_10" value="1"><br>4</td></tr>
+                                        <tr><td class="text-start" data-key="BIS_11">11. Planifico para tener un trabajo fijo (Inversa)</td><td><input type="radio" name="BIS_11" value="4" required><br>0</td><td><input type="radio" name="BIS_11" value="3"><br>1</td><td><input type="radio" name="BIS_11" value="2"><br>3</td><td><input type="radio" name="BIS_11" value="1"><br>4</td></tr>
+                                        <tr><td class="text-start" data-key="BIS_12">12. Digo las cosas sin pensarlas (Directa)</td><td><input type="radio" name="BIS_12" value="1" required><br>0</td><td><input type="radio" name="BIS_12" value="2"><br>1</td><td><input type="radio" name="BIS_12" value="3"><br>3</td><td><input type="radio" name="BIS_12" value="4"><br>4</td></tr>
+                                        <tr><td class="text-start" data-key="BIS_13">13. Me gusta pensar sobre problemas complicados (Inversa)</td><td><input type="radio" name="BIS_13" value="4" required><br>0</td><td><input type="radio" name="BIS_13" value="3"><br>1</td><td><input type="radio" name="BIS_13" value="2"><br>3</td><td><input type="radio" name="BIS_13" value="1"><br>4</td></tr>
+                                        <tr><td class="text-start" data-key="BIS_14">14. Cambio de actividad frecuentemente (Directa)</td><td><input type="radio" name="BIS_14" value="1" required><br>0</td><td><input type="radio" name="BIS_14" value="2"><br>1</td><td><input type="radio" name="BIS_14" value="3"><br>3</td><td><input type="radio" name="BIS_14" value="4"><br>4</td></tr>
+                                        <tr><td class="text-start" data-key="BIS_15">15. Actúo impulsivamente (Directa)</td><td><input type="radio" name="BIS_15" value="1" required><br>0</td><td><input type="radio" name="BIS_15" value="2"><br>1</td><td><input type="radio" name="BIS_15" value="3"><br>3</td><td><input type="radio" name="BIS_15" value="4"><br>4</td></tr>
+                                        <tr><td class="text-start" data-key="BIS_16">16. Me aburro con facilidad tratando de resolver problemas en mi mente (Directa)</td><td><input type="radio" name="BIS_16" value="1" required><br>0</td><td><input type="radio" name="BIS_16" value="2"><br>1</td><td><input type="radio" name="BIS_16" value="3"><br>3</td><td><input type="radio" name="BIS_16" value="4"><br>4</td></tr>
+                                        <tr><td class="text-start" data-key="BIS_17">17. Visito al médico y al dentista con regularidad (Inversa)</td><td><input type="radio" name="BIS_17" value="4" required><br>0</td><td><input type="radio" name="BIS_17" value="3"><br>1</td><td><input type="radio" name="BIS_17" value="2"><br>3</td><td><input type="radio" name="BIS_17" value="1"><br>4</td></tr>
+                                        <tr><td class="text-start" data-key="BIS_18">18. Hago las cosas en el momento que se me ocurren (Directa)</td><td><input type="radio" name="BIS_18" value="1" required><br>0</td><td><input type="radio" name="BIS_18" value="2"><br>1</td><td><input type="radio" name="BIS_18" value="3"><br>3</td><td><input type="radio" name="BIS_18" value="4"><br>4</td></tr>
+                                        <tr><td class="text-start" data-key="BIS_19">19. Soy una persona que piensa sin distraerse (Inversa)</td><td><input type="radio" name="BIS_19" value="4" required><br>0</td><td><input type="radio" name="BIS_19" value="3"><br>1</td><td><input type="radio" name="BIS_19" value="2"><br>3</td><td><input type="radio" name="BIS_19" value="1"><br>4</td></tr>
+                                        <tr><td class="text-start" data-key="BIS_20">20. Cambio de escuela a menudo (Directa)</td><td><input type="radio" name="BIS_20" value="1" required><br>0</td><td><input type="radio" name="BIS_20" value="2"><br>1</td><td><input type="radio" name="BIS_20" value="3"><br>3</td><td><input type="radio" name="BIS_20" value="4"><br>4</td></tr>
+                                        <tr><td class="text-start" data-key="BIS_21">21. Compro cosas impulsivamente (Directa)</td><td><input type="radio" name="BIS_21" value="1" required><br>0</td><td><input type="radio" name="BIS_21" value="2"><br>1</td><td><input type="radio" name="BIS_21" value="3"><br>3</td><td><input type="radio" name="BIS_21" value="4"><br>4</td></tr>
+                                        <tr><td class="text-start" data-key="BIS_22">22. Yo termino lo que empiezo (Inversa)</td><td><input type="radio" name="BIS_22" value="4" required><br>0</td><td><input type="radio" name="BIS_22" value="3"><br>1</td><td><input type="radio" name="BIS_22" value="2"><br>3</td><td><input type="radio" name="BIS_22" value="1"><br>4</td></tr>
+                                        <tr><td class="text-start" data-key="BIS_23">23. Camino y me muevo con rapidez (Directa)</td><td><input type="radio" name="BIS_23" value="1" required><br>0</td><td><input type="radio" name="BIS_23" value="2"><br>1</td><td><input type="radio" name="BIS_23" value="3"><br>3</td><td><input type="radio" name="BIS_23" value="4"><br>4</td></tr>
+                                        <tr><td class="text-start" data-key="BIS_24">24. Resuelvo los problemas tratando una posible solución y viendo si funciona (Inversa)</td><td><input type="radio" name="BIS_24" value="4" required><br>0</td><td><input type="radio" name="BIS_24" value="3"><br>1</td><td><input type="radio" name="BIS_24" value="2"><br>3</td><td><input type="radio" name="BIS_24" value="1"><br>4</td></tr>
+                                        <tr><td class="text-start" data-key="BIS_25">25. Gasto efectivo o en crédito más de lo que gano (Directa)</td><td><input type="radio" name="BIS_25" value="1" required><br>0</td><td><input type="radio" name="BIS_25" value="2"><br>1</td><td><input type="radio" name="BIS_25" value="3"><br>3</td><td><input type="radio" name="BIS_25" value="4"><br>4</td></tr>
+                                        <tr><td class="text-start" data-key="BIS_26">26. Hablo rápido (Directa)</td><td><input type="radio" name="BIS_26" value="1" required><br>0</td><td><input type="radio" name="BIS_26" value="2"><br>1</td><td><input type="radio" name="BIS_26" value="3"><br>3</td><td><input type="radio" name="BIS_26" value="4"><br>4</td></tr>
+                                        <tr><td class="text-start" data-key="BIS_27">27. A veces tengo pensamientos irrelevantes cuando pienso (Directa)</td><td><input type="radio" name="BIS_27" value="1" required><br>0</td><td><input type="radio" name="BIS_27" value="2"><br>1</td><td><input type="radio" name="BIS_27" value="3"><br>3</td><td><input type="radio" name="BIS_27" value="4"><br>4</td></tr>
+                                        <tr><td class="text-start" data-key="BIS_28">28. Me interesa más el presente que el futuro (Directa)</td><td><input type="radio" name="BIS_28" value="1" required><br>0</td><td><input type="radio" name="BIS_28" value="2"><br>1</td><td><input type="radio" name="BIS_28" value="3"><br>3</td><td><input type="radio" name="BIS_28" value="4"><br>4</td></tr>
+                                        <tr><td class="text-start" data-key="BIS_29">29. Me siento inquieto si tengo que oír a alguien hablar por un largo período de tiempo (Directa)</td><td><input type="radio" name="BIS_29" value="1" required><br>0</td><td><input type="radio" name="BIS_29" value="2"><br>1</td><td><input type="radio" name="BIS_29" value="3"><br>3</td><td><input type="radio" name="BIS_29" value="4"><br>4</td></tr>
+                                        <tr><td class="text-start" data-key="BIS_30">30. Planifico para el futuro (me interesa más el futuro que el presente) (Inversa)</td><td><input type="radio" name="BIS_30" value="4" required><br>0</td><td><input type="radio" name="BIS_30" value="3"><br>1</td><td><input type="radio" name="BIS_30" value="2"><br>3</td><td><input type="radio" name="BIS_30" value="1"><br>4</td></tr>
+                                    </tbody>
+                                </table>
+
+                                <div class="row justify-content-between mt-4">
+                                    <div class="col-6">
+                                        <button class="btn btn-secondary" type="button" id="prevPage6">Anterior (Hoja 5 ZUNG)</button>
+                                    </div>
+                                    <div class="col-6 text-end">
+                                        <button class="btn btn-primary" type="button" id="nextPage6">Siguiente (Hoja 7 Agresividad)</button>
+                                    </div>
+                                    <input type="hidden" id="bis11TotalScore" name="BIS11_Puntuacion_Total" value="0">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="page7" role="tabpanel" aria-labelledby="tab-page7">
+                        <div class="card p-4 shadow-sm mb-4">
+                            <div class="card-header text-center bg-white border-bottom">
+                                <h1 class="h3 fw-bold mb-0">Hoja 7: INVENTARIO DE FOBIA SOCIAL Y ESCALA DE AGRESIVIDAD</h1>
+                                <h2 class="h6 mt-2">(Social Phobia Inventory - SPIN / Overt Agression Scale - OAS)</h2>
+                            </div>
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <label for="spinOasNombre" class="form-label">Nombre:</label>
+                                    <input type="text" class="form-control" id="spinOasNombre" readonly value="">
+                                </div>
+                                
+                                <h4>Inventario de Fobia Social (SPIN)</h4>
+                                <p class="small">Instrucciones: Por favor, señale cuánto le han molestado los siguientes problemas <strong>durante la última semana</strong>. Marque solo una casilla.</p>
+                                <table class="table table-bordered table-hoja7 mt-2">
+                                    <thead>
+                                        <tr class="table-light">
+                                            <th class="text-start">Ítems</th>
+                                            <th>Nada (0)</th>
+                                            <th>Poco (1)</th>
+                                            <th>Algo (2)</th>
+                                            <th>Mucho (3)</th>
+                                            <th>Extremo (4)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="spin-questions">
+                                        <tr><td>1. Tengo miedo a las personas con autoridad</td><td><input type="radio" name="SPIN_1" value="0" required><br>0</td><td><input type="radio" name="SPIN_1" value="1"><br>1</td><td><input type="radio" name="SPIN_1" value="2"><br>2</td><td><input type="radio" name="SPIN_1" value="3"><br>3</td><td><input type="radio" name="SPIN_1" value="4"><br>4</td></tr>
+                                        <tr><td>2. Me molesta ruborizarme delante de la gente</td><td><input type="radio" name="SPIN_2" value="0" required><br>0</td><td><input type="radio" name="SPIN_2" value="1"><br>1</td><td><input type="radio" name="SPIN_2" value="2"><br>2</td><td><input type="radio" name="SPIN_2" value="3"><br>3</td><td><input type="radio" name="SPIN_2" value="4"><br>4</td></tr>
+                                        <tr><td>3. Las fiestas y acontecimientos sociales me dan miedo</td><td><input type="radio" name="SPIN_3" value="0" required><br>0</td><td><input type="radio" name="SPIN_3" value="1"><br>1</td><td><input type="radio" name="SPIN_3" value="2"><br>2</td><td><input type="radio" name="SPIN_3" value="3"><br>3</td><td><input type="radio" name="SPIN_3" value="4"><br>4</td></tr>
+                                        <tr><td>4. Evito hablar con desconocidos</td><td><input type="radio" name="SPIN_4" value="0" required><br>0</td><td><input type="radio" name="SPIN_4" value="1"><br>1</td><td><input type="radio" name="SPIN_4" value="2"><br>2</td><td><input type="radio" name="SPIN_4" value="3"><br>3</td><td><input type="radio" name="SPIN_4" value="4"><br>4</td></tr>
+                                        <tr><td>5. Me da mucho miedo ser criticado</td><td><input type="radio" name="SPIN_5" value="0" required><br>0</td><td><input type="radio" name="SPIN_5" value="1"><br>1</td><td><input type="radio" name="SPIN_5" value="2"><br>2</td><td><input type="radio" name="SPIN_5" value="3"><br>3</td><td><input type="radio" name="SPIN_5" value="4"><br>4</td></tr>
+                                        <tr><td>6. Por temor al ridículo evito hacer cosas o hablar con la gente</td><td><input type="radio" name="SPIN_6" value="0" required><br>0</td><td><input type="radio" name="SPIN_6" value="1"><br>1</td><td><input type="radio" name="SPIN_6" value="2"><br>2</td><td><input type="radio" name="SPIN_6" value="3"><br>3</td><td><input type="radio" name="SPIN_6" value="4"><br>4</td></tr>
+                                        <tr><td>7. Sudar en público me produce malestar</td><td><input type="radio" name="SPIN_7" value="0" required><br>0</td><td><input type="radio" name="SPIN_7" value="1"><br>1</td><td><input type="radio" name="SPIN_7" value="2"><br>2</td><td><input type="radio" name="SPIN_7" value="3"><br>3</td><td><input type="radio" name="SPIN_7" value="4"><br>4</td></tr>
+                                        <tr><td>8. Evito ir a actos</td><td><input type="radio" name="SPIN_8" value="0" required><br>0</td><td><input type="radio" name="SPIN_8" value="1"><br>1</td><td><input type="radio" name="SPIN_8" value="2"><br>2</td><td><input type="radio" name="SPIN_8" value="3"><br>3</td><td><input type="radio" name="SPIN_8" value="4"><br>4</td></tr>
+                                        <tr><td>9. Evito actividades en las que soy el centro de atención</td><td><input type="radio" name="SPIN_9" value="0" required><br>0</td><td><input type="radio" name="SPIN_9" value="1"><br>1</td><td><input type="radio" name="SPIN_9" value="2"><br>2</td><td><input type="radio" name="SPIN_9" value="3"><br>3</td><td><input type="radio" name="SPIN_9" value="4"><br>4</td></tr>
+                                        <tr><td>10. Hablar con extraños me atemoriza</td><td><input type="radio" name="SPIN_10" value="0" required><br>0</td><td><input type="radio" name="SPIN_10" value="1"><br>1</td><td><input type="radio" name="SPIN_10" value="2"><br>2</td><td><input type="radio" name="SPIN_10" value="3"><br>3</td><td><input type="radio" name="SPIN_10" value="4"><br>4</td></tr>
+                                        <tr><td>11. Evito dar discursos</td><td><input type="radio" name="SPIN_11" value="0" required><br>0</td><td><input type="radio" name="SPIN_11" value="1"><br>1</td><td><input type="radio" name="SPIN_11" value="2"><br>2</td><td><input type="radio" name="SPIN_11" value="3"><br>3</td><td><input type="radio" name="SPIN_11" value="4"><br>4</td></tr>
+                                        <tr><td>12. Corro cualquier riesgo para evitar ser criticado</td><td><input type="radio" name="SPIN_12" value="0" required><br>0</td><td><input type="radio" name="SPIN_12" value="1"><br>1</td><td><input type="radio" name="SPIN_12" value="2"><br>2</td><td><input type="radio" name="SPIN_12" value="3"><br>3</td><td><input type="radio" name="SPIN_12" value="4"><br>4</td></tr>
+                                        <tr><td>13. Me dan miedo las palpitaciones cuando estoy con gente</td><td><input type="radio" name="SPIN_13" value="0" required><br>0</td><td><input type="radio" name="SPIN_13" value="1"><br>1</td><td><input type="radio" name="SPIN_13" value="2"><br>2</td><td><input type="radio" name="SPIN_13" value="3"><br>3</td><td><input type="radio" name="SPIN_13" value="4"><br>4</td></tr>
+                                        <tr><td>14. Temo hacer las cosas cuando la gente puede estar mirándome</td><td><input type="radio" name="SPIN_14" value="0" required><br>0</td><td><input type="radio" name="SPIN_14" value="1"><br>1</td><td><input type="radio" name="SPIN_14" value="2"><br>2</td><td><input type="radio" name="SPIN_14" value="3"><br>3</td><td><input type="radio" name="SPIN_14" value="4"><br>4</td></tr>
+                                        <tr><td>15. Entre mis mayores miedos están hacer el ridículo o parecer tonto</td><td><input type="radio" name="SPIN_15" value="0" required><br>0</td><td><input type="radio" name="SPIN_15" value="1"><br>1</td><td><input type="radio" name="SPIN_15" value="2"><br>2</td><td><input type="radio" name="SPIN_15" value="3"><br>3</td><td><input type="radio" name="SPIN_15" value="4"><br>4</td></tr>
+                                        <tr><td>16. Evito hablar con cualquiera que tenga autoridad</td><td><input type="radio" name="SPIN_16" value="0" required><br>0</td><td><input type="radio" name="SPIN_16" value="1"><br>1</td><td><input type="radio" name="SPIN_16" value="2"><br>2</td><td><input type="radio" name="SPIN_16" value="3"><br>3</td><td><input type="radio" name="SPIN_16" value="4"><br>4</td></tr>
+                                        <tr><td>17. Temblar o presentar sacudidas delante de otros me produce malestar</td><td><input type="radio" name="SPIN_17" value="0" required><br>0</td><td><input type="radio" name="SPIN_17" value="1"><br>1</td><td><input type="radio" name="SPIN_17" value="2"><br>2</td><td><input type="radio" name="SPIN_17" value="3"><br>3</td><td><input type="radio" name="SPIN_17" value="4"><br>4</td></tr>
+                                    </tbody>
+                                </table>
+                                <h4 class="h6 mt-4 text-end">Puntuación SPIN: <span id="spinScore">0</span></h4>
+                                
+                                <h4 class="mt-5">Escala de Agresividad (OAS)</h4>
+                                <table class="table table-bordered table-hoja7 mt-2">
+                                    <thead>
+                                        <tr class="table-light small-header">
+                                            <th class="text-start">Ítems</th>
+                                            <th>Sí</th>
+                                            <th>No</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="oas-questions">
+                                        <tr><td>1. Habitualmente hablo en voz muy alta, y grito con enfado</td><td><input type="radio" name="OAS_1" value="1" required></td><td><input type="radio" name="OAS_1" value="0"></td></tr>
+                                        <tr><td>2. Con frecuencia, relato lo que considero grandes errores en otras personas</td><td><input type="radio" name="OAS_2" value="1" required></td><td><input type="radio" name="OAS_2" value="0"></td></tr>
+                                        <tr><td>3. Habitualmente digo "groserías" cuando estoy enojado u otros e incluso a mí mismo</td><td><input type="radio" name="OAS_3" value="1" required></td><td><input type="radio" name="OAS_3" value="0"></td></tr>
+                                        <tr><td>4. Me agrada amenazar</td><td><input type="radio" name="OAS_4" value="1" required></td><td><input type="radio" name="OAS_4" value="0"></td></tr>
+                                        <tr><td>5. Pierdo el conocimiento de que "alguien" me controle</td><td><input type="radio" name="OAS_5" value="1" required></td><td><input type="radio" name="OAS_5" value="0"></td></tr>
+                                        <tr><td>6. Me niego y punzo la piel</td><td><input type="radio" name="OAS_6" value="1" required></td><td><input type="radio" name="OAS_6" value="0"></td></tr>
+                                        <tr><td>7. Me golpeo a mí mismo</td><td><input type="radio" name="OAS_7" value="1" required></td><td><input type="radio" name="OAS_7" value="0"></td></tr>
+                                        <tr><td>8. Me golpeo con la cabeza o los puños, y a veces me arrojo al suelo</td><td><input type="radio" name="OAS_8" value="1" required></td><td><input type="radio" name="OAS_8" value="0"></td></tr>
+                                        <tr><td>9. Habitualmente juego con cerillos o encendedor sobre mi piel</td><td><input type="radio" name="OAS_9" value="1" required></td><td><input type="radio" name="OAS_9" value="0"></td></tr>
+                                        <tr><td>10. Me llego a morder hasta sangrar</td><td><input type="radio" name="OAS_10" value="1" required></td><td><input type="radio" name="OAS_10" value="0"></td></tr>
+                                        <tr><td>11. Soy propenso a los accidentes</td><td><input type="radio" name="OAS_11" value="1" required></td><td><input type="radio" name="OAS_11" value="0"></td></tr>
+                                        <tr><td>12. Doy portazos</td><td><input type="radio" name="OAS_12" value="1" required></td><td><input type="radio" name="OAS_12" value="0"></td></tr>
+                                        <tr><td>13. Habitualmente tengo un "desorden de cuarto"</td><td><input type="radio" name="OAS_13" value="1" required></td><td><input type="radio" name="OAS_13" value="0"></td></tr>
+                                        <tr><td>14. Arrojo objetos contra el suelo, doy de patadas a los muebles sin llegar a romperlos</td><td><input type="radio" name="OAS_14" value="1" required></td><td><input type="radio" name="OAS_14" value="0"></td></tr>
+                                        <tr><td>15. Sin querer he roto ventanas y muebles</td><td><input type="radio" name="OAS_15" value="1" required></td><td><input type="radio" name="OAS_15" value="0"></td></tr>
+                                        <tr><td>16. Consideran que soy un tanto "brusco" en mi trato con las personas</td><td><input type="radio" name="OAS_16" value="1" required></td><td><input type="radio" name="OAS_16" value="0"></td></tr>
+                                        <tr><td>17. En ocasiones he golpeado "sin querer" a otros</td><td><input type="radio" name="OAS_17" value="1" required></td><td><input type="radio" name="OAS_17" value="0"></td></tr>
+                                        <tr><td>18. Me agrada provocar temor con la mirada</td><td><input type="radio" name="OAS_18" value="1" required></td><td><input type="radio" name="OAS_18" value="0"></td></tr>
+                                        <tr><td>19. Habitualmente realizo gestos amenazantes</td><td><input type="radio" name="OAS_19" value="1" required></td><td><input type="radio" name="OAS_19" value="0"></td></tr>
+                                    </tbody>
+                                </table>
+                                <h4 class="h6 mt-4 text-end">Puntuación OAS: <span id="oasScore">0</span></h4>
+
+                                <div class="row justify-content-between mt-4">
+                                    <div class="col-6">
+                                        <button class="btn btn-secondary" type="button" id="prevPage7">Anterior (Hoja 6 BIS-11)</button>
+                                    </div>
+                                    <div class="col-6 text-end">
+                                        <button class="btn btn-primary" type="button" id="nextPage7">Siguiente (Hoja 8 Sociopatía)</button>
+                                    </div>
+                                    <input type="hidden" id="spinTotalScore" name="SPIN_Puntuacion_Total" value="0">
+                                    <input type="hidden" id="oasTotalScore" name="OAS_Puntuacion_Total" value="0">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="page8" role="tabpanel" aria-labelledby="tab-page8">
+                        <div class="card p-4 shadow-sm mb-4">
+                            <div class="card-header text-center bg-white border-bottom">
+                                <h1 class="h3 fw-bold mb-0">Hoja 8: ESCALA DE SOCIOPATÍA</h1>
+                                <h2 class="h6 mt-2">CUESTIONARIO A - D</h2>
+                            </div>
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <label for="sociopatiaNombre" class="form-label">Nombre:</label>
+                                    <input type="text" class="form-control" id="sociopatiaNombre" readonly value="">
+                                </div>
+                                <p class="small">
+                                    Instrucciones: Lea cada frase y señale el <strong>Sí</strong>, si ha hecho lo que se dice en la frase, señale <strong>No</strong>, en caso contrario.
+                                </p>
+                                <table class="table table-bordered table-hoja8 mt-2">
+                                    <thead>
+                                        <tr class="table-light">
+                                            <th class="text-start">Ítems</th>
+                                            <th>Sí</th>
+                                            <th>No</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="sociopatia-questions">
+                                        <tr><td>1. Alborotar o silbar en una reunión, lugar público o de trabajo</td><td><input type="radio" name="SOCIO_1" value="1" required></td><td><input type="radio" name="SOCIO_1" value="0"></td></tr>
+                                        <tr><td>2. Salir sin permiso (del trabajo, de casa o del colegio)</td><td><input type="radio" name="SOCIO_2" value="1" required></td><td><input type="radio" name="SOCIO_2" value="0"></td></tr>
+                                        <tr><td>3. Entrar sin pagar (en un edificio o jardín o casa vacía)</td><td><input type="radio" name="SOCIO_3" value="1" required></td><td><input type="radio" name="SOCIO_3" value="0"></td></tr>
+                                        <tr><td>4. Ensuciar las calles / aceras, rompiendo botellas o volcando cubos de basura</td><td><input type="radio" name="SOCIO_4" value="1" required></td><td><input type="radio" name="SOCIO_4" value="0"></td></tr>
+                                        <tr><td>5. Usar "groserías" o palabras fuertes</td><td><input type="radio" name="SOCIO_5" value="1" required></td><td><input type="radio" name="SOCIO_5" value="0"></td></tr>
+                                        <tr><td>6. Molestar o enojar a la gente paseando</td><td><input type="radio" name="SOCIO_6" value="1" required></td><td><input type="radio" name="SOCIO_6" value="0"></td></tr>
+                                        <tr><td>7. Llegar tarde al trabajo, colegio o reunión</td><td><input type="radio" name="SOCIO_7" value="1" required></td><td><input type="radio" name="SOCIO_7" value="0"></td></tr>
+                                        <tr><td>8. Hacer trampas (en examen, competencia importante, información de resultados)</td><td><input type="radio" name="SOCIO_8" value="1" required></td><td><input type="radio" name="SOCIO_8" value="0"></td></tr>
+                                        <tr><td>9. Tirar basura al suelo cuando hay cerca una papelera o cubo</td><td><input type="radio" name="SOCIO_9" value="1" required></td><td><input type="radio" name="SOCIO_9" value="0"></td></tr>
+                                        <tr><td>10. Hacer graffiti o pintas en lugar prohibido (pared, banco, mesa, etc)</td><td><input type="radio" name="SOCIO_10" value="1" required></td><td><input type="radio" name="SOCIO_10" value="0"></td></tr>
+                                        <tr><td>11. Tomar frutas de un jardín o huerto que pertenece a otra persona</td><td><input type="radio" name="SOCIO_11" value="1" required></td><td><input type="radio" name="SOCIO_11" value="0"></td></tr>
+                                        <tr><td>12. Romper o tirar al suelo cosas que son de otra persona</td><td><input type="radio" name="SOCIO_12" value="1" required></td><td><input type="radio" name="SOCIO_12" value="0"></td></tr>
+                                        <tr><td>13. Gritar groserías pesadas a la gente (aquellas quiten silla cuando van a sentarse)</td><td><input type="radio" name="SOCIO_13" value="1" required></td><td><input type="radio" name="SOCIO_13" value="0"></td></tr>
+                                        <tr><td>14. Llegar a propósito más tarde de lo permitido (a casa, trabajo, obligación)</td><td><input type="radio" name="SOCIO_14" value="1" required></td><td><input type="radio" name="SOCIO_14" value="0"></td></tr>
+                                        <tr><td>15. Arrancar o pisotear flores o plantas de un parque o jardín</td><td><input type="radio" name="SOCIO_15" value="1" required></td><td><input type="radio" name="SOCIO_15" value="0"></td></tr>
+                                        <tr><td>16. Llamar a la puerta de alguien y salir corriendo</td><td><input type="radio" name="SOCIO_16" value="1" required></td><td><input type="radio" name="SOCIO_16" value="0"></td></tr>
+                                        <tr><td>17. Comer, cuando está prohibido, en el trabajo, clase, cine, etc.</td><td><input type="radio" name="SOCIO_17" value="1" required></td><td><input type="radio" name="SOCIO_17" value="0"></td></tr>
+                                        <tr><td>18. Contestar mal a un superior o autoridad (trabajo, clase o calle)</td><td><input type="radio" name="SOCIO_18" value="1" required></td><td><input type="radio" name="SOCIO_18" value="0"></td></tr>
+                                        <tr><td>19. Negarse a hacer las tareas encomendadas (trabajo, clase o casa)</td><td><input type="radio" name="SOCIO_19" value="1" required></td><td><input type="radio" name="SOCIO_19" value="0"></td></tr>
+                                        <tr><td>20. Pelearse con otros (con golpes, insultos o palabras ofensivas)</td><td><input type="radio" name="SOCIO_20" value="1" required></td><td><input type="radio" name="SOCIO_20" value="0"></td></tr>
+                                        <tr><td>21. Pertenecer a una pandilla que hace líos, se mete en peleas o crea disturbios</td><td><input type="radio" name="SOCIO_21" value="1" required></td><td><input type="radio" name="SOCIO_21" value="0"></td></tr>
+                                        <tr><td>22. Tomar el coche o la moto de un desconocido para dar un paseo, con la única intención de divertirse</td><td><input type="radio" name="SOCIO_22" value="1" required></td><td><input type="radio" name="SOCIO_22" value="0"></td></tr>
+                                        <tr><td>23. Forzar la entrada de un almacén, garaje, bodega o tienda de abarrotes</td><td><input type="radio" name="SOCIO_23" value="1" required></td><td><input type="radio" name="SOCIO_23" value="0"></td></tr>
+                                        <tr><td>24. Entrar en una tienda que esté cerrada, robando o sin robar algo</td><td><input type="radio" name="SOCIO_24" value="1" required></td><td><input type="radio" name="SOCIO_24" value="0"></td></tr>
+                                        <tr><td>25. Robar cosas de los coches</td><td><input type="radio" name="SOCIO_25" value="1" required></td><td><input type="radio" name="SOCIO_25" value="0"></td></tr>
+                                        <tr><td>26. Llevar alguna arma (cuchillo o navaja) por si es necesaria en una pelea</td><td><input type="radio" name="SOCIO_26" value="1" required></td><td><input type="radio" name="SOCIO_26" value="0"></td></tr>
+                                        <tr><td>27. Entrar a robar en una casa, apartamento, para robar cosas de valor (y hacerlo si se puede)</td><td><input type="radio" name="SOCIO_27" value="1" required></td><td><input type="radio" name="SOCIO_27" value="0"></td></tr>
+                                        <tr><td>28. Tomar la bicicleta de un desconocido y quedarse con ella</td><td><input type="radio" name="SOCIO_28" value="1" required></td><td><input type="radio" name="SOCIO_28" value="0"></td></tr>
+                                        <tr><td>29. Forcejear o pelear para escapar de un policía</td><td><input type="radio" name="SOCIO_29" value="1" required></td><td><input type="radio" name="SOCIO_29" value="0"></td></tr>
+                                        <tr><td>30. Robar cosas de un lugar público (trabajo, colegio) por valor de más de $100 pesos</td><td><input type="radio" name="SOCIO_30" value="1" required></td><td><input type="radio" name="SOCIO_30" value="0"></td></tr>
+                                        <tr><td>31. Robar cosas de almacenes, supermercados o tiendas de autoservicio, estando abiertos</td><td><input type="radio" name="SOCIO_31" value="1" required></td><td><input type="radio" name="SOCIO_31" value="0"></td></tr>
+                                        <tr><td>32. Entrar en una casa, apartamento, etc. y robar algo (sin haberlo planeado antes)</td><td><input type="radio" name="SOCIO_32" value="1" required></td><td><input type="radio" name="SOCIO_32" value="0"></td></tr>
+                                        <tr><td>33. Robar materiales o herramientas a gente que está trabajando</td><td><input type="radio" name="SOCIO_33" value="1" required></td><td><input type="radio" name="SOCIO_33" value="0"></td></tr>
+                                        <tr><td>34. Gastar frecuentemente en el juego más dinero del que se puede</td><td><input type="radio" name="SOCIO_34" value="1" required></td><td><input type="radio" name="SOCIO_34" value="0"></td></tr>
+                                        <tr><td>35. Robar cosas de dinero de las máquinas tragamonedas, teléfono público, etc.</td><td><input type="radio" name="SOCIO_35" value="1" required></td><td><input type="radio" name="SOCIO_35" value="0"></td></tr>
+                                        <tr><td>36. Robar ropa de un tendedero o cosas de los bolsillos de ropa colgada en un perchero</td><td><input type="radio" name="SOCIO_36" value="1" required></td><td><input type="radio" name="SOCIO_36" value="0"></td></tr>
+                                        <tr><td>37. En ocasiones he golpeado "sin querer" a otros</td><td><input type="radio" name="SOCIO_37" value="1" required></td><td><input type="radio" name="SOCIO_37" value="0"></td></tr>
+                                        <tr><td>38. Me agrada provocar temor con la mirada</td><td><input type="radio" name="SOCIO_38" value="1" required></td><td><input type="radio" name="SOCIO_38" value="0"></td></tr>
+                                        <tr><td>39. Destrozar o dañar cosas en lugares públicos</td><td><input type="radio" name="SOCIO_39" value="1" required></td><td><input type="radio" name="SOCIO_39" value="0"></td></tr>
+                                        <tr><td>40. Entrar en un club prohibido o comprar bebidas prohibidas</td><td><input type="radio" name="SOCIO_40" value="1" required></td><td><input type="radio" name="SOCIO_40" value="0"></td></tr>
+                                    </tbody>
+                                </table>
+                                <h4 class="h6 mt-4 text-end">Puntuación Sociopatía: <span id="sociopatiaScore">0</span></h4>
+
+                                <div class="row justify-content-between mt-4">
+                                    <div class="col-6">
+                                        <button class="btn btn-secondary" type="button" id="prevPage8">Anterior (Hoja 7 Agresividad)</button>
+                                    </div>
+                                    <div class="col-6 text-end">
+                                        <button class="btn btn-primary" type="button" id="nextPage8">Siguiente (Hoja 9 Final)</button>
+                                    </div>
+                                    <input type="hidden" id="sociopatiaTotalScore" name="SOCIOPATIA_Puntuacion_Total" value="0">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="page9" role="tabpanel" aria-labelledby="tab-page9">
+                        <div class="card p-4 shadow-sm mb-4">
+                            <div class="card-header text-center bg-white border-bottom">
+                                <h1 class="h3 fw-bold mb-0">Hoja 9: Finalización del Formulario</h1>
+                                <h2 class="h5 mt-2">EXPORTAR DATOS Y RESULTADOS</h2>
+                            </div>
+                            <div class="card-body text-center">
+                                <h4 class="mt-4 text-primary">¡Formulario de Evaluación Inicial Completado!</h4>
+                                <p class="lead">Presione el botón para guardar <strong>TODOS</strong> sus datos y resultados de las 8 hojas en un archivo de Excel.</p>
+                                
+                                <div class="alert alert-info mt-4">
+                                    <h5>Resumen de Puntuaciones:</h5>
+                                    <ul>
+                                        <li><strong>IPDE (V/F):</strong> V = <span id="resumenIPDEV">0</span>, F = <span id="resumenIPDEF">0</span></li>
+                                        <li><strong>HARS (Ansiedad):</strong> <span id="resumenHARS">0</span></li>
+                                        <li><strong>ZUNG SDS (Depresión):</strong> <span id="resumenZUNGSDS">0</span></li>
+                                        <li><strong>BIS-11 (Impulsividad):</strong> <span id="resumenBIS11">0</span></li>
+                                        <li><strong>SPIN (Fobia Social):</strong> <span id="resumenSPIN">0</span></li>
+                                        <li><strong>OAS (Agresividad):</strong> <span id="resumenOAS">0</span></li>
+                                        <li><strong>Sociopatía (SOCIO):</strong> <span id="resumenSocio">0</span></li>
+                                        <li><strong>IPDMUV-R (pensamientos distorsionados):</strong> <span id="resumenIPDMUV">0</span></li>
+                                        <li><strong>Violencia en pareja:</strong> <span id="resumenVP">0</span></li>
+                                        <li><strong>IPDMUV-R (Hoja 10):</strong> <span id="resumenIPDMUV">—</span></li>
+                                        <li><strong>Violencia en pareja (Hoja 11):</strong> <span id="resumenVP">—</span></li>
+                                    </ul>
+                                </div>
+                                
+                                <button type="button" class="btn btn-success btn-lg mt-3" id="finalExportButton">
+                                    <i class="fas fa-file-export me-2"></i> EXPORTAR DATOS Y FINALIZAR
+                                </button>
+                                
+                                <button type="button" class="btn btn-info btn-sm mt-3" onclick="exportToWordAndPDF()">Descargar Reporte DOCX/PDF</button>
+
+
+                                <div class="row justify-content-start mt-5">
+                                    <div class="col-6">
+                                        <button class="btn btn-secondary" type="button" id="prevPage9">Anterior (Hoja 8 Sociopatía)</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-pane fade" id="page10" role="tabpanel" aria-labelledby="tab-page10">
+                        <div class="card p-4 shadow-sm mb-4">
+                            <div class="card-header text-center bg-white border-bottom">
+                                <h1 class="h4 fw-bold mb-0">Inventario de Pensamientos Distorsionados sobre la Mujer y el Uso de la Violencia (IPDMUV-R)</h1>
+                                <p class="mb-0">(Echeburúa, Amor, Sarasua, Zubizarreta y Holgado-Tello, 2016)</p>
+                            </div>
+                            <div class="card-body">
+                                <p class="small mb-3">Instrucciones: Marca <strong>V</strong> si estás de acuerdo con la frase o la consideras verdadera, y <strong>F</strong> si la consideras falsa.</p>
+                                <table class="table table-bordered sn-table"><thead>
+                                    <tr class="table-light">
+                                        <th class="text-start">Ítem</th>
+                                        <th style="width:8%">V</th>
+                                        <th style="width:8%">F</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="ipdmuv-questions">
+                                    <tr><td>1. Las mujeres son inferiores a los hombres</td><td><input type="radio" name="IPDMUV_1" value="V" required></td><td><input type="radio" name="IPDMUV_1" value="F"></td></tr>
+                                    <tr><td>2. Si el hombre es el que aporta el dinero en casa, la mujer debe estar subordinada a él</td><td><input type="radio" name="IPDMUV_2" value="V" required></td><td><input type="radio" name="IPDMUV_2" value="F"></td></tr>
+                                    <tr><td>3. El hombre es el responsable de la familia, por lo que la mujer le debe obedecer</td><td><input type="radio" name="IPDMUV_3" value="V" required></td><td><input type="radio" name="IPDMUV_3" value="F"></td></tr>
+                                    <tr><td>4. La mujer debe tener la comida y la cena a punto para cuando el hombre vuelve a casa</td><td><input type="radio" name="IPDMUV_4" value="V" required></td><td><input type="radio" name="IPDMUV_4" value="F"></td></tr>
+                                    <tr><td>5. La obligación de una mujer es tener relaciones sexuales con su pareja, aunque en ese momento no le apetezca</td><td><input type="radio" name="IPDMUV_5" value="V" required></td><td><input type="radio" name="IPDMUV_5" value="F"></td></tr>
+                                    <tr><td>6. La mujer no debe llevar la contraria a su pareja</td><td><input type="radio" name="IPDMUV_6" value="V" required></td><td><input type="radio" name="IPDMUV_6" value="F"></td></tr>
+                                    <tr><td>7. Una mujer que permanece conviviendo con un hombre violento debe tener un serio problema psicológico</td><td><input type="radio" name="IPDMUV_7" value="V" required></td><td><input type="radio" name="IPDMUV_7" value="F"></td></tr>
+                                    <tr><td>8. Para muchas mujeres, el maltrato por parte de sus parejas es una muestra de su preocupación por ellas</td><td><input type="radio" name="IPDMUV_8" value="V" required></td><td><input type="radio" name="IPDMUV_8" value="F"></td></tr>
+                                    <tr><td>9. Cuando un hombre pega a su pareja, ella ya sabrá por qué</td><td><input type="radio" name="IPDMUV_9" value="V" required></td><td><input type="radio" name="IPDMUV_9" value="F"></td></tr>
+                                    <tr><td>10. Si las mujeres realmente quisieran, sabrían cómo prevenir nuevos episodios de violencia</td><td><input type="radio" name="IPDMUV_10" value="V" required></td><td><input type="radio" name="IPDMUV_10" value="F"></td></tr>
+                                    <tr><td>11. Muchas mujeres provocan deliberadamente a sus parejas para que estas pierdan el control y las golpeen</td><td><input type="radio" name="IPDMUV_11" value="V" required></td><td><input type="radio" name="IPDMUV_11" value="F"></td></tr>
+                                    <tr><td>12. El hecho de que algunas mujeres no acudan a la policía cuando están siendo maltratadas es una prueba de que quieren proteger a sus parejas</td><td><input type="radio" name="IPDMUV_12" value="V" required></td><td><input type="radio" name="IPDMUV_12" value="F"></td></tr>
+                                    <tr><td>13. Los profesores de la escuela hacen bien en utilizar el castigo físico contra niños que son repetidamente desobedientes y rebeldes</td><td><input type="radio" name="IPDMUV_13" value="V" required></td><td><input type="radio" name="IPDMUV_13" value="F"></td></tr>
+                                    <tr><td>14. Los niños realmente no se dan cuenta de que sus padres maltratan a sus madres a no ser que sean testigos de una pelea</td><td><input type="radio" name="IPDMUV_14" value="V" required></td><td><input type="radio" name="IPDMUV_14" value="F"></td></tr>
+                                    <tr><td>15. Para maltratar a una mujer hay que odiarla</td><td><input type="radio" name="IPDMUV_15" value="V" required></td><td><input type="radio" name="IPDMUV_15" value="F"></td></tr>
+                                    <tr><td>16. La mayoría de los hombres que agreden a sus parejas se sienten avergonzados y culpables por ello</td><td><input type="radio" name="IPDMUV_16" value="V" required></td><td><input type="radio" name="IPDMUV_16" value="F"></td></tr>
+                                    <tr><td>17. Lo que ocurre dentro de una familia es problema únicamente de la familia</td><td><input type="radio" name="IPDMUV_17" value="V" required></td><td><input type="radio" name="IPDMUV_17" value="F"></td></tr>
+                                    <tr><td>18. Muy pocas mujeres tienen secuelas físicas o psíquicas a causa de los malos tratos</td><td><input type="radio" name="IPDMUV_18" value="V" required></td><td><input type="radio" name="IPDMUV_18" value="F"></td></tr>
+                                    <tr><td>19. En muchas ocasiones los hombres maltratan a sus parejas porque ellas les fastidian</td><td><input type="radio" name="IPDMUV_19" value="V" required></td><td><input type="radio" name="IPDMUV_19" value="F"></td></tr>
+                                    <tr><td>20. La mayoría de las personas que ejercen algún tipo de violencia son personas fracasadas o “perdedoras”</td><td><input type="radio" name="IPDMUV_20" value="V" required></td><td><input type="radio" name="IPDMUV_20" value="F"></td></tr>
+                                    <tr><td>21. Las personas que ejercen violencia tienen graves problemas psicológicos y a menudo no saben lo que hacen</td><td><input type="radio" name="IPDMUV_21" value="V" required></td><td><input type="radio" name="IPDMUV_21" value="F"></td></tr>
+                                </tbody>
+                            </table>
+
+            <div class="row justify-content-between mt-4">
+                <div class="col-6">
+                    <button class="btn btn-secondary" type="button" id="prevPage10">Anterior (Hoja 9)</button>
+                </div>
+                <div class="col-6 text-end">
+                    <button class="btn btn-primary" type="button" id="nextPage10">Siguiente (Hoja 11)</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===========================================================
+     HOJA 11: VIOLENCIA EN PAREJA
+     =========================================================== -->
+<div class="tab-pane fade" id="page11" role="tabpanel" aria-labelledby="tab-page11">
+    <div class="card p-4 shadow-sm mb-4">
+        <div class="card-header text-center bg-white border-bottom">
+            <h1 class="h4 fw-bold mb-0">Violencia en pareja</h1>
+            <p class="mb-0 small">Responde pensando en tu relación actual (o la más reciente).</p>
+        </div>
+        <div class="card-body">
+            <p class="small mb-3">Marca una sola opción por fila:</p>
+            <table class="table table-bordered table-hoja7">
+                <thead>
+                    <tr class="table-light">
+                        <th class="text-start" style="width:65%">Ítem</th>
+                        <th style="width:12%">Frecuentemente (2)</th>
+                        <th style="width:12%">A veces (1)</th>
+                        <th style="width:11%">Nunca (0)</th>
+                    </tr>
+                </thead>
+                <tbody id="violencia-questions">
+                    <tr><td>1. ¿Cuando se dirige a ti te llama por un apodo que te desagrada o con groserías?</td><td><input type="radio" name="VP_1" value="2" required></td><td><input type="radio" name="VP_1" value="1"></td><td><input type="radio" name="VP_1" value="0"></td></tr>
+                    <tr><td>2. ¿Te ha dicho que andas con alguien más o que tus amigos quieren andar contigo?</td><td><input type="radio" name="VP_2" value="2" required></td><td><input type="radio" name="VP_2" value="1"></td><td><input type="radio" name="VP_2" value="0"></td></tr>
+                    <tr><td>3. ¿Has perdido contacto con amigos, familiares, compañeras/os de tu escuela o trabajo para evitar que tu pareja se moleste?</td><td><input type="radio" name="VP_3" value="2" required></td><td><input type="radio" name="VP_3" value="1"></td><td><input type="radio" name="VP_3" value="0"></td></tr>
+                    <tr><td>4. ¿Sientes que tu pareja constantemente te está controlando por amor?</td><td><input type="radio" name="VP_4" value="2" required></td><td><input type="radio" name="VP_4" value="1"></td><td><input type="radio" name="VP_4" value="0"></td></tr>
+                    <tr><td>5. ¿Todo el tiempo quiere saber qué haces y con quién estás?</td><td><input type="radio" name="VP_5" value="2" required></td><td><input type="radio" name="VP_5" value="1"></td><td><input type="radio" name="VP_5" value="0"></td></tr>
+                    <tr><td>6. ¿Te dice que tiene otras chavas y/o te compara con sus ex novios/as?</td><td><input type="radio" name="VP_6" value="2" required></td><td><input type="radio" name="VP_6" value="1"></td><td><input type="radio" name="VP_6" value="0"></td></tr>
+                    <tr><td>7. ¿Te critica, exagera tus defectos y/o te humilla en público o en privado?</td><td><input type="radio" name="VP_7" value="2" required></td><td><input type="radio" name="VP_7" value="1"></td><td><input type="radio" name="VP_7" value="0"></td></tr>
+                    <tr><td>8. ¿Opina negativamente sobre tu apariencia o el modo en que te vistes?</td><td><input type="radio" name="VP_8" value="2" required></td><td><input type="radio" name="VP_8" value="1"></td><td><input type="radio" name="VP_8" value="0"></td></tr>
+                    <tr><td>9. Cuando estás con él/ella ¿te sientes tensa y sientes que hagas lo que hagas está mal?</td><td><input type="radio" name="VP_9" value="2" required></td><td><input type="radio" name="VP_9" value="1"></td><td><input type="radio" name="VP_9" value="0"></td></tr>
+                    <tr><td>10. ¿Tu pareja tiene cambios bruscos de humor o se comporta distinto en público, como si fuera otra persona?</td><td><input type="radio" name="VP_10" value="2" required></td><td><input type="radio" name="VP_10" value="1"></td><td><input type="radio" name="VP_10" value="0"></td></tr>
+                    <tr><td>11. ¿Te culpabiliza cuando se enoja y/o cuando pasa algo negativo?</td><td><input type="radio" name="VP_11" value="2" required></td><td><input type="radio" name="VP_11" value="1"></td><td><input type="radio" name="VP_11" value="0"></td></tr>
+                    <tr><td>12. Para decidir a qué lugar han de salir, ¿ignora tu opinión?</td><td><input type="radio" name="VP_12" value="2" required></td><td><input type="radio" name="VP_12" value="1"></td><td><input type="radio" name="VP_12" value="0"></td></tr>
+                    <tr><td>13. Si has manifestado no querer tener relaciones sexuales, ¿te presiona o insiste?</td><td><input type="radio" name="VP_13" value="2" required></td><td><input type="radio" name="VP_13" value="1"></td><td><input type="radio" name="VP_13" value="0"></td></tr>
+                    <tr><td>14. ¿Te ha dado algún golpe o cachetada o te ha jaloneado?</td><td><input type="radio" name="VP_14" value="2" required></td><td><input type="radio" name="VP_14" value="1"></td><td><input type="radio" name="VP_14" value="0"></td></tr>
+                    <tr><td>15. Después de un episodio de discusión ¿te pide disculpas y dice que no volverá a suceder?</td><td><input type="radio" name="VP_15" value="2" required></td><td><input type="radio" name="VP_15" value="1"></td><td><input type="radio" name="VP_15" value="0"></td></tr>
+                    <tr><td>16. ¿Ha golpeado objetos, te ha jaloneado o ha gritado cuando discuten?</td><td><input type="radio" name="VP_16" value="2" required></td><td><input type="radio" name="VP_16" value="1"></td><td><input type="radio" name="VP_16" value="0"></td></tr>
+                    <tr><td>17. Si tienen relaciones sexuales ¿te impide o condiciona el uso de métodos anticonceptivos?</td><td><input type="radio" name="VP_17" value="2" required></td><td><input type="radio" name="VP_17" value="1"></td><td><input type="radio" name="VP_17" value="0"></td></tr>
+                    <tr><td>18. ¿Te ha obligado a ver pornografía y/o a tener prácticas sexuales que te desagradan?</td><td><input type="radio" name="VP_18" value="2" required></td><td><input type="radio" name="VP_18" value="1"></td><td><input type="radio" name="VP_18" value="0"></td></tr>
+                    <tr><td>19. ¿Te ha presionado u obligado a consumir alcohol o droga?</td><td><input type="radio" name="VP_19" value="2" required></td><td><input type="radio" name="VP_19" value="1"></td><td><input type="radio" name="VP_19" value="0"></td></tr>
+                    <tr><td>20. Si toma alcohol o se droga, ¿se comporta violento contigo u otras personas?</td><td><input type="radio" name="VP_20" value="2" required></td><td><input type="radio" name="VP_20" value="1"></td><td><input type="radio" name="VP_20" value="0"></td></tr>
+                    <tr><td>21. ¿Te ha golpeado con sus manos, te ha jaloneado o te ha lanzado cosas cuando se enoja o cuando discuten?</td><td><input type="radio" name="VP_21" value="2" required></td><td><input type="radio" name="VP_21" value="1"></td><td><input type="radio" name="VP_21" value="0"></td></tr>
+                    <tr><td>22. A causa de los problemas con tu novio/a, ¿has tenido una o más de las siguientes alteraciones: pérdida de apetito y/o el sueño, malas calificaciones, abandonar la escuela, alejarte de tus amigos?</td><td><input type="radio" name="VP_22" value="2" required></td><td><input type="radio" name="VP_22" value="1"></td><td><input type="radio" name="VP_22" value="0"></td></tr>
+                    <tr><td>23. ¿Te ha golpeado en alguna parte de tu cuerpo o con un objeto?</td><td><input type="radio" name="VP_23" value="2" required></td><td><input type="radio" name="VP_23" value="1"></td><td><input type="radio" name="VP_23" value="0"></td></tr>
+                    <tr><td>24. Después de un episodio violento, ¿se muestra cariñoso y atento y te promete que nunca más volverá a pegarte o insultarte y dice que “todo cambiará”?</td><td><input type="radio" name="VP_24" value="2" required></td><td><input type="radio" name="VP_24" value="1"></td><td><input type="radio" name="VP_24" value="0"></td></tr>
+                    <tr><td>25. Cuando se enojan o discuten, ¿has sentido que tu vida está en peligro?</td><td><input type="radio" name="VP_25" value="2" required></td><td><input type="radio" name="VP_25" value="1"></td><td><input type="radio" name="VP_25" value="0"></td></tr>
+                    <tr><td>26. ¿Alguna vez te ha causado lesiones que ameriten recibir atención médica, psicológica, jurídica y/o auxulio policial?</td><td><input type="radio" name="VP_26" value="2" required></td><td><input type="radio" name="VP_26" value="1"></td><td><input type="radio" name="VP_26" value="0"></td></tr>
+                    <tr><td>27. ¿Te ha amenazado con matarse o matarte cuando se enojan o le has dicho que quieres terminar?</td><td><input type="radio" name="VP_27" value="2" required></td><td><input type="radio" name="VP_27" value="1"></td><td><input type="radio" name="VP_27" value="0"></td></tr>
+                </tbody>
+            </table>
+
+            <div class="row justify-content-between mt-4">
+                <div class="col-6">
+                    <button class="btn btn-secondary" type="button" id="prevPage11">Anterior (Hoja 10)</button>
+                </div>
+                                    <div class="col-6 text-end">
+                                        <button class="btn btn-primary" type="button" id="finishFrom11">Ir al final (Hoja 9)</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/xlsx/dist/xlsx.full.min.js"></script>
+
+<script>
+    // =========================================================================
+    // DECLARACIÓN DE VARIABLES Y CONSTANTES
+    // =========================================================================
+    const form = document.getElementById('consulta-form');
+    const signatureCanvas = document.getElementById('signatureCanvas');
+    const signatureInput = document.getElementById('signatureInput');
+    const signatureFeedback = document.getElementById('signature-feedback');
+    const nameInput = document.getElementById('nombre');
+    const dateInput = document.getElementById('fecha');
+    const namePolicy = document.getElementById('nombreCompleto2');
+    const datePolicy = document.getElementById('fecha2');
+    const ipdeNameInput = document.getElementById('ipdeNombre');
+    const harsNameInput = document.getElementById('harsNombre'); 
+    const zungNameInput = document.getElementById('zungNombre'); 
+    const bis11NameInput = document.getElementById('bis11Nombre');
+    const spinOasNombre = document.getElementById('spinOasNombre');
+    const sociopatiaNombre = document.getElementById('sociopatiaNombre');
+
+    // NÚMEROS DE PREGUNTAS
+    const IPDE_NUM_QUESTIONS = 77;
+    const HARS_NUM_QUESTIONS = 14;
+    const ZUNGS_SDS_NUM_QUESTIONS = 20;
+    const BIS11_NUM_QUESTIONS = 30;
+    const SPIN_NUM_QUESTIONS = 17;
+    const OAS_NUM_QUESTIONS = 19;
+    const SOCIO_NUM_QUESTIONS = 40; // Hoja 8
+
+    // Obtener valores de radio/checkbox
+    function getRadioValue(name) {
+        const radio = document.querySelector(`input[name="${name}"]:checked`);
+        return radio ? parseInt(radio.value) : 0;
+    }
+
+    // =========================================================================
+    // 1. FUNCIONES DE PUNTUACIÓN DE ESCALAS (Hoja 4, 5, 6, 7, 8)
+    // =========================================================================
+
+    function calculateHarsScore() {
+        let score = 0;
+        for (let i = 1; i <= HARS_NUM_QUESTIONS; i++) {
+            score += getRadioValue(`HARS_${i}`);
+        }
+        document.getElementById('harsTotalScore').value = score;
+        document.getElementById('resumenHARS').textContent = score;
+        return score;
+    }
+
+    function calculateZungSDScore() {
+        let rawScore = 0;
+        for (let i = 1; i <= ZUNGS_SDS_NUM_QUESTIONS; i++) {
+            rawScore += getRadioValue(`ZUNG_${i}_SDS`);
+        }
+        document.getElementById('zungSDSTotalScore').value = rawScore;
+        document.getElementById('resumenZUNGSDS').textContent = rawScore;
+        return rawScore;
+    }
+
+    function calculateBIS11Score() {
+        let totalScore = 0;
+        for (let i = 1; i <= BIS11_NUM_QUESTIONS; i++) {
+            totalScore += getRadioValue(`BIS_${i}`);
+        }
+        document.getElementById('bis11TotalScore').value = totalScore;
+        document.getElementById('resumenBIS11').textContent = totalScore;
+        return totalScore;
+    }
+
+    function calculateSocialPhobiaScore() {
+        let score = 0;
+        for (let i = 1; i <= SPIN_NUM_QUESTIONS; i++) {
+            score += getRadioValue(`SPIN_${i}`);
+        }
+        document.getElementById('spinTotalScore').value = score;
+        document.getElementById('spinScore').textContent = score;
+        document.getElementById('resumenSPIN').textContent = score;
+        return score;
+    }
+
+    function calculateOASScore() {
+        let score = 0;
+        for (let i = 1; i <= OAS_NUM_QUESTIONS; i++) {
+            score += getRadioValue(`OAS_${i}`);
+        }
+        document.getElementById('oasTotalScore').value = score;
+        document.getElementById('oasScore').textContent = score;
+        document.getElementById('resumenOAS').textContent = score;
+        return score;
+    }
+    
+    function calculateSociopatiaScore() {
+        let score = 0;
+        for (let i = 1; i <= SOCIO_NUM_QUESTIONS; i++) {
+            score += getRadioValue(`SOCIO_${i}`);
+        }
+        document.getElementById('sociopatiaTotalScore').value = score;
+        document.getElementById('sociopatiaScore').textContent = score;
+        document.getElementById('resumenSocio').textContent = score;
+        return score;
+    }
+
+    // =========================================================================
+    // 2. LÓGICA DE NAVEGACIÓN Y VALIDACIÓN
+    // =========================================================================
+
+    function goToPage(pageNumber) {
+        const totalPages = 11;
+        if (pageNumber < 1 || pageNumber > totalPages) return;
+
+        // Limpiar validaciones de pestañas anteriores
+        document.querySelectorAll('.tab-pane').forEach(pane => pane.querySelectorAll('[required]').forEach(el => el.classList.remove('is-invalid')));
+
+        // Navegación de pestañas
+        const allTabs = document.querySelectorAll('.nav-link');
+        const allPanes = document.querySelectorAll('.tab-pane');
+
+        allTabs.forEach(tab => tab.classList.remove('active'));
+        allPanes.forEach(pane => pane.classList.remove('show', 'active'));
+
+        const targetTab = document.getElementById(`tab-page${pageNumber}`);
+        const targetPane = document.getElementById(`page${pageNumber}`);
+
+        if (targetTab && targetPane) {
+            targetTab.classList.add('active');
+            targetPane.classList.add('show', 'active');
+            targetTab.disabled = false; // Asegura que la página visitada esté habilitada
+        }
+
+        // Habilitar tabs
+        for (let i = 1; i <= pageNumber; i++) {
+            const tab = document.getElementById(`tab-page${i}`);
+            if (tab) tab.disabled = false;
+        }
+
+        // Sincronizar nombre en la página de destino y calcular scores visibles
+        const nombre = nameInput.value;
+        const syncFields = ['nombreCompleto2', 'fecha2', 'ipdeNombre', 'harsNombre', 'zungNombre', 'bis11Nombre', 'spinOasNombre', 'sociopatiaNombre'];
+        syncFields.forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.value = nombre;
+        });
+        document.getElementById('fecha2').value = dateInput.value;
+        
+        if (pageNumber === 7) {
+            calculateSocialPhobiaScore();
+            calculateOASScore();
+        }
+        if (pageNumber === 8) {
+            calculateSociopatiaScore();
+        }
+        if (pageNumber === 9) {
+            // Actualizar resumen final para la Hoja 9
+            calculateHarsScore();
+            calculateZungSDScore();
+            calculateBIS11Score();
+            calculateSocialPhobiaScore();
+            calculateOASScore();
+            calculateSociopatiaScore();
+            calculateIPDMUVScore();
+            calculateViolenciaParejaScore();
+        }
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function validatePage1() {
+        let isValid = true;
+        const page1Fields = document.querySelectorAll('#page1 [required]');
+
+        page1Fields.forEach(field => {
+            field.classList.remove('is-invalid');
+            if (!field.checkValidity()) {
+                isValid = false;
+                field.classList.add('is-invalid');
+            }
+        });
+        return isValid;
+    }
+    
+    function checkPage2Validation() {
+        const firmaValida = signatureInput.value.length > 0;
+        if (!firmaValida) {
+            signatureFeedback.style.display = 'block';
+        } else {
+            signatureFeedback.style.display = 'none';
+        }
+        return firmaValida;
+    }
+
+
+    /**
+     * Valida los campos de una página específica y marca las filas incompletas.
+     */
+    function checkTestPageCompletion(numQuestions, inputNamePrefix, tbodyId) {
+        let isComplete = true;
+        const tbody = document.getElementById(tbodyId);
+
+        if (!tbody) return true;
+        tbody.querySelectorAll('tr').forEach(tr => tr.classList.remove('invalid-row'));
+
+        for (let i = 1; i <= numQuestions; i++) {
+            let answered = false;
+            
+            document.querySelectorAll(`input[name^="${inputNamePrefix}${i}"]`).forEach(radio => {
+                if (radio.checked) answered = true;
+            });
+            
+            if (!answered) {
+                isComplete = false;
+                const row = tbody.children[i - 1]; 
+                if (row) row.classList.add('invalid-row');
+            }
+        }
+        return isComplete;
+    }
+
+    // =========================================================================
+    // 3. HANDLERS DE NAVEGACIÓN Y EXPORTACIÓN
+    // =========================================================================
+
+    // Handlers de Navegación
+    document.getElementById('nextPage1').addEventListener('click', () => {
+        if (validatePage1()) {
+            goToPage(2);
+        } else {
+            form.classList.add('was-validated');
+        }
+    });
+
+    document.getElementById('nextPage2').addEventListener('click', () => {
+        if (checkPage2Validation()) {
+            goToPage(3);
+        } else {
+            alert('⚠️ ERROR: Es necesario firmar en la Hoja 2 para aceptar los acuerdos.');
+        }
+    });
+    
+    document.getElementById('nextPage3').addEventListener('click', () => {
+        if (checkTestPageCompletion(IPDE_NUM_QUESTIONS, 'IPDE_', 'ipde-questions-body')) {
+            goToPage(4);
+        } else {
+            alert('⚠️ ERROR: Por favor, completa todas las preguntas del test IPDE (Hoja 3).');
+        }
+    });
+
+    document.getElementById('nextPage4').addEventListener('click', () => {
+        if (checkTestPageCompletion(HARS_NUM_QUESTIONS, 'HARS_', 'hars-questions')) {
+            goToPage(5);
+        } else {
+            alert('⚠️ ERROR: Por favor, completa todos los ítems de la Escala HARS (Hoja 4).');
+        }
+    });
+
+    document.getElementById('nextPage5').addEventListener('click', () => {
+        if (checkTestPageCompletion(ZUNGS_SDS_NUM_QUESTIONS, 'ZUNG_', 'zung-sds-questions')) {
+            goToPage(6);
+        } else {
+            alert('⚠️ ERROR: Por favor, completa todos los ítems de la Escala ZUNG (Hoja 5).');
+        }
+    });
+    
+    document.getElementById('nextPage6').addEventListener('click', () => {
+        if (checkTestPageCompletion(BIS11_NUM_QUESTIONS, 'BIS_', 'bis11-questions')) {
+            goToPage(7);
+        } else {
+            alert('⚠️ ERROR: Por favor, completa todos los ítems de la Escala BIS-11 (Hoja 6).');
+        }
+    });
+
+    document.getElementById('nextPage7').addEventListener('click', () => {
+        // Validación de Hoja 7 (SPIN y OAS)
+        const spinComplete = checkTestPageCompletion(SPIN_NUM_QUESTIONS, 'SPIN_', 'spin-questions');
+        const oasComplete = checkTestPageCompletion(OAS_NUM_QUESTIONS, 'OAS_', 'oas-questions');
+        
+        if (spinComplete && oasComplete) {
+            goToPage(8);
+        } else {
+             alert('⚠️ ERROR: Por favor, completa todas las preguntas de la Hoja 7 (SPIN y OAS).');
+        }
+    });
+    
+    document.getElementById('nextPage8').addEventListener('click', () => {
+        if (checkTestPageCompletion(SOCIO_NUM_QUESTIONS, 'SOCIO_', 'sociopatia-questions')) {
+            goToPage(9); // Hoja 9: Final y Exportación
+        } else {
+            alert('⚠️ ERROR: Por favor, completa todas las preguntas de la Escala de Sociopatía (Hoja 8).');
+        }
+    });
+
+    document.getElementById('tab-page9').addEventListener('click', () => {
+    // ya calculabas otros...
+    calculateHarsTotal?.();
+    calculateZungTotal?.();
+    // ahora también:
+    calculateIPDMUVScore();
+    calculateViolenciaParejaScore();
+});
+
+
+
+    document.getElementById('prevPage2').addEventListener('click', () => goToPage(1));
+    document.getElementById('prevPage3').addEventListener('click', () => goToPage(2));
+    document.getElementById('prevPage4').addEventListener('click', () => goToPage(3));
+    document.getElementById('prevPage5').addEventListener('click', () => goToPage(4));
+    document.getElementById('prevPage6').addEventListener('click', () => goToPage(5));
+    document.getElementById('prevPage7').addEventListener('click', () => goToPage(6));
+    document.getElementById('prevPage8').addEventListener('click', () => goToPage(7)); 
+    document.getElementById('prevPage9').addEventListener('click', () => goToPage(8)); 
+    document.getElementById('prevPage10').addEventListener('click', () => goToPage(9));
+    document.getElementById('nextPage10').addEventListener('click', () => {
+        
+        // Validar que se contestaron los 21 del IPDMUV
+        if (checkTestPageCompletion(21, 'IPDMUV_', 'ipdmuv-questions')) {
+            goToPage(11);
+        } else {
+            alert('⚠️ ERROR: Completa todos los ítems del IPDMUV-R (Hoja 10).');
+        }
+    });
+    
+    document.getElementById('prevPage11').addEventListener('click', () => goToPage(10));
+    document.getElementById('finishFrom11').addEventListener('click', () => {
+        if (checkTestPageCompletion(26, 'VP_', 'violencia-questions')) {
+            goToPage(9); // vuelves al resumen
+        } else {
+            alert('⚠️ ERROR: Completa todos los ítems de Violencia en pareja (Hoja 11).');
+        }
+    });
+
+
+
+    // Botón Final de Exportación
+    document.getElementById('finalExportButton').addEventListener('click', () => {
+        // Disparar todos los cálculos y la exportación final
+        calculateHarsScore();
+        calculateZungSDScore();
+        calculateBIS11Score();
+        calculateSocialPhobiaScore();
+        calculateOASScore();
+        calculateSociopatiaScore();
+        
+        exportToExcel();
+        // La función de exportación Word/PDF se llama automáticamente con la lógica interna.
+        alert('🎉 ¡Datos de consulta y tests exportados exitosamente!');
+    });
+
+    // =========================================================================
+    // 4. EXPORTACIÓN DE FORMATO MÚLTIPLE (Word/PDF Simulado)
+    // =========================================================================
+
+    function generateDiagnosticReportText() {
+        const nombre = nameInput.value;
+        const fecha = dateInput.value;
+        const edad = document.getElementById('edad').value;
+
+        // Puntuaciones (ya calculadas en Hoja 9)
+        const ipdeV = document.getElementById('resumenIPDEV').textContent;
+        const ipdeF = document.getElementById('resumenIPDEF').textContent;
+        const hars = document.getElementById('resumenHARS').textContent;
+        const zung = document.getElementById('resumenZUNGSDS').textContent;
+        const bis11 = document.getElementById('resumenBIS11').textContent;
+        const spin = document.getElementById('resumenSPIN').textContent;
+        const oas = document.getElementById('resumenOAS').textContent;
+        const socio = document.getElementById('resumenSocio').textContent;
+
+        // **AQUÍ VA LA LÓGICA DE CLASIFICACIÓN DIAGNÓSTICA**
+        // (Basado en el archivo CSV y el DOCX proporcionados, se requiere lógica clínica)
+        
+        let clasificacionHARS = (hars <= 14) ? "Ausente o Leve" : (hars <= 24) ? "Moderada" : "Severa";
+        let clasificacionZUNG = (zung <= 49) ? "Mínima o Leve (0-49)" : (zung <= 59) ? "Moderada (50-59)" : "Severa (60+)" ;
+        let clasificacionSPIN = (spin <= 20) ? "Nula o Mínima" : (spin <= 30) ? "Leve" : "Grave";
+        let clasificacionBIS = (bis11 <= 51) ? "Baja/Media" : "Alta";
+
+        const reportContent = `
+            <div style="font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; line-height: 1.6;">
+                <h2 style="text-align: center; color: #004d99;">IMPRESIÓN DIAGNÓSTICA INICIAL</h2>
+                <p style="text-align: right; font-size: 0.9em;">Toluca Estado de México, ${fecha}.</p>
+                <p><strong>PACIENTE:</strong> ${nombre} &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <strong>EDAD:</strong> ${edad} años</p>
+                <hr>
+
+                <h4 style="color: #333;">CLASIFICACIÓN DE TEST:</h4>
+                <p><strong>HARS (Ansiedad):</strong> ${hars} puntos. Clasificación: <strong>${clasificacionHARS}</strong>.</p>
+                <p><strong>ZUNG SDS (Depresión):</strong> ${zung} puntos. Clasificación: <strong>${clasificacionZUNG}</strong>.</p>
+                <p><strong>BIS-11 (Impulsividad):</strong> ${bis11} puntos. Nivel: <strong>${clasificacionBIS}</strong>.</p>
+                <p><strong>SPIN (Fobia Social):</strong> ${spin} puntos. Nivel: <strong>${clasificacionSPIN}</strong>.</p>
+                <p><strong>Escala de Sociopatía:</strong> ${socio} puntos. (Referencia: >5 Alto).</p>
+                <p><strong>IPDE (Person. Trastornos):</strong> V=${ipdeV}, F=${ipdeF}.</p>
+                <hr>
+
+                <h4 style="color: #333;">IMPRESIÓN PSICODIAGNÓSTICA INICIAL</h4>
+                
+                <p><strong>ESTADO DE ÁNIMO Y AFECTIVO:</strong> Se observa ${clasificacionZUNG.toLowerCase()} en el estado afectivo, con ${clasificacionZUNG === "Mínima o Leve (0-49)" ? "leves manifestaciones de tristeza ocasional sin interferencia significativa en el funcionamiento cotidiano." : "manifestaciones que requieren atención terapéutica."}</p>
+                
+                <p><strong>ANSIEDAD:</strong> Se identifica un nivel de ansiedad <strong>${clasificacionHARS}</strong>, manifestado a través de inquietud, tensión interna y preocupación ante diversas situaciones cotidianas. Este estado ${clasificacionHARS === "Severa" ? "interfiere significativamente con el funcionamiento general." : "no interfiere de manera significativa con el funcionamiento general, pero se recomienda abordar los factores ansiogénicos."}</p>
+                
+                <p><strong>CONTROL DE LOS IMPULSOS:</strong> Predomina la impulsividad de nivel <strong>${clasificacionBIS}</strong>. Esto se caracteriza por la tendencia a actuar sin reflexionar previamente, lo que puede ocasionar dificultades en la toma de decisiones y en la regulación de las respuestas emocionales.</p>
+                
+                <p><strong>RASGOS DE PERSONALIDAD:</strong> Los resultados del IPDE (V=${ipdeV}, F=${ipdeF}) sugieren la presencia de rasgos que deben ser explorados a fondo, especialmente aquellos relacionados con la evitación social (SPIN: ${spin} puntos) y la tendencia a la agresividad (OAS: ${oas} puntos).</p>
+
+                <div style="margin-top: 50px;">
+                    <p>______________________________________________________________</p>
+                    <p style="text-align: center;">FIRMA DE PSICÓLOGO/A</p>
+                </div>
+            </div>
+        `;
+        return reportContent;
+    }
+
+    function exportToWordAndPDF() {
+        const reportHTML = generateDiagnosticReportText();
+        const nombreCliente = nameInput.value.replace(/[^a-zA-Z0-9]/g, '_') || 'Reporte_Inicial';
+
+        // 1. Descarga del DOCX/HTML (Simulación de Word)
+        const blob = new Blob([reportHTML], { type: 'application/msword;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${nombreCliente}_Diagnostico.doc`; // Se descarga como .doc para que se abra en Word
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+
+        // 2. Simulación de PDF (Usando la función de impresión del navegador)
+        const newWindow = window.open();
+        newWindow.document.write(reportHTML);
+        newWindow.document.title = `${nombreCliente}_Diagnostico_PDF`;
+        newWindow.print();
+        newWindow.close();
+        
+        alert("El reporte DOCX y PDF se ha generado. Revise sus descargas.");
+    }
+
+    // =========================================================================
+    // 4. INICIALIZACIÓN DE CONTENIDO Y FIRMA
+    // =========================================================================
+
+    // Inicialización del IPDE
+    const ipdeQuestionsList = [
+        "Soy una persona que disfruta mucho pasando tiempo a solas.", "Normalmente, hago más caso a mis propias ideas que a las de los demás.", "Me preocupo mucho de no hacer el ridículo.", "Suelo ser una persona muy excitable, o deprimida, o ansiosa o irritable, y estos sentimientos me duran horas o días.", "Con frecuencia, me meto en problemas por hacer las cosas sin pensar en las consecuencias.", "A menudo, me imagino que los demás no me aceptan, o que tienen planes secretos contra mí.", "Cuando alguien me alaba o me dice cosas bonitas, me pregunto qué querrá de mí.", "Soy una persona muy tímida, callada y solitaria.", "Con frecuencia, tengo ideas extrañas o hago cosas que la gente considera raras.", "Me resulta difícil o imposible tener alguna relación íntima con alguien que no sea de mi familia.", "Me gusta que los demás se fijen en mí y me dediquen su atención.", "No soporto estar a solas y hago lo que sea para evitarlo.", "Suelo culpar a los demás de mis problemas.", "Me asusta o me pone muy nervioso el que la gente que quiero me deje o me abandone.", "Tengo un sentido exagerado de mi propia importancia; de hecho, soy más inteligente que la mayoría de la gente.", "Soy una persona muy leal y nunca engañaría a mis amigos.", "Mis sentimientos de superioridad me hacen pensar que soy un poco especial y que solo puedo relacionarme con personas de mi mismo nivel.", "Me da mucho miedo no poder cuidarme a mí mismo y tener que pedir a los demás que lo hagan.", "Suelo dedicar mucho tiempo a hacer planes detallados sobre lo que haré en el futuro.", "Me preocupo mucho de no hacer daño a los sentimientos de otras personas.", "Suelo estar tenso, ansioso o asustado por cosas que los demás no se dan cuenta.", "Es más importante hacer un trabajo perfecto que hacerlo a tiempo.", "Normalmente, soy bastante frío con los demás, incluso con los miembros de mi familia.", "No me gusta ser el centro de atención; de hecho, me molesta si los demás se fijan en mí.", "Soy una persona a la que le importa mucho la opinión de los demás.", "Con frecuencia, me siento vacío por dentro.", "Soy bastante caprichoso y me resulta fácil enfadarme o irritarme por cualquier cosa.", "Me resulta difícil concentrarme y a menudo mis pensamientos son un poco extraños.", "Soy una persona que está mucho más interesada en las cosas y en las ideas que en la gente.", "Cuando estoy con otras personas no sé qué decir, o me preocupa que lo que digo no interese a los demás.", "Me he dado cuenta de que, con mucha frecuencia, la gente se aprovecha de mí.", "A menudo, siento que las cosas no son reales, como si estuviera soñando despierto.", "Para mí, la gente no tiene ningún valor a menos que pueda ser útil para conseguir lo que yo quiero.", "Me resulta difícil pasar un día sin que alguien importante para mí me dedique su atención.", "Es de esperar que los demás se comporten mal contigo si no estás sobre ellos, ya que, si no es así, enseguida intentarán sacar ventaja.", "Me da mucho miedo cometer un error, ya que, si lo cometo, me van a criticar o a castigar.", "Me resulta difícil hacer las cosas si no soy el que está a cargo de las mismas.", "Las reacciones de los demás me suelen parecer exageradas.", "En mi vida, mis amigos son mucho más importantes que mis familiares.", "Me considero una persona con un gran sentido de la estética, más que la mayoría de la gente.", "Me molesta mucho que alguien no sea tan limpio, tan ordenado o tan puntual como yo.", "No me gusta hablar de mis problemas personales con los demás.", "Me resulta difícil hacer las cosas si sé que los demás se van a dar cuenta de lo que hago.", "Con frecuencia, tengo la sensación de que soy mejor que los demás y que tengo muchos más derechos que ellos.", "Soy muy sensible a las críticas y me afectan mucho más que a la mayoría de la gente.", "Cuando quiero conseguir algo que es importante para mí, intento no pensar en cómo se sentirán los demás.", "La gente me dice que soy demasiado rígido y obstinado.", "Mi vida sería mucho más feliz si pudiera tener a mi lado a alguien que se ocupara de mí y que me dijera lo que tengo que hacer.", "Tengo una gran necesidad de que los demás me admiren.", "Me doy cuenta de que soy muy dependiente de la persona que quiero, incluso más que otras personas que están en mi misma situación.", "Suelo gastar mucho dinero en cosas que me hacen parecer más importante de lo que soy.", "Me gusta que mis cosas estén perfectas y me siento muy mal si no están perfectas.", "Me resulta difícil deshacerme de cosas, incluso aunque ya no las necesite.", "Soy mucho más sensible al dolor que la mayoría de la gente.", "Me da miedo que la gente me ofenda.", "Mis sentimientos me cambian con gran rapidez.", "He intentado hacerme daño o incluso quitarme la vida, pero no estaba seguro de si lo hacía en serio o no.", "Normalmente, me resulta difícil dar mi opinión si no estoy seguro de que los demás están de acuerdo.", "Soy una persona que se aburre con facilidad y, por eso, hago las cosas de forma precipitada o arriesgada.", "Tiendo a exagerar las cosas para que los demás me presten más atención.", "Me considero una persona más sensible que la mayoría de la gente y, por eso, la gente tiene que tenerme un cuidado especial.", "Tengo que hacer las cosas a mi manera, aunque no sea la forma más eficiente o más rápida.", "Cuando alguien importante para mí me trata mal, tiendo a vengarme, aunque me cueste mucho.", "Soy una persona que se siente incómoda en situaciones en las que no soy el centro de atención.", "Me resulta difícil estar con gente que no tiene éxito o que no es importante.", "Para mí, es muy importante ser una persona independiente que puede hacer las cosas sin que nadie la ayude.", "No me gustan las personas que son demasiado emocionales.", "La gente me dice que soy muy desconfiado, pero yo creo que tienen razón.", "Soy una persona muy sexual y he tenido muchas parejas distintas.", "Me gusta llevar la contraria a la gente y no me resulta fácil obedecer las órdenes.", "Me resulta difícil o imposible tener alguna relación íntima con alguien que no sea de mi familia.", "Me resulta difícil confiar en la gente.", "Me da miedo que la gente me ofenda.", "Tengo la capacidad de dar un discurso que impacta a la gente.", "Soy una persona muy sociable y me gusta estar con mucha gente.", "Me resulta difícil mostrar mis sentimientos y mis emociones.", "Normalmente, soy una persona a la que le gusta tomar la iniciativa.", "Me gustaría tener a mi lado a alguien que me dijera qué hacer.", "No me gusta la gente que critica mi forma de hacer las cosas."
+    ];
+    
+    const ipdeBody = document.getElementById('ipde-questions-body');
+    ipdeQuestionsList.forEach((q, index) => {
+        const itemNumber = index + 1;
+        const row = document.createElement('tr');
+        if (itemNumber <= IPDE_NUM_QUESTIONS) {
+             row.innerHTML = `<td class="text-start" data-key="IPDE${itemNumber}">${itemNumber}. ${q}</td><td><input type="checkbox" name="IPDE_${itemNumber}_V" value="V" data-group="IPDE_${itemNumber}" required></td><td><input type="checkbox" name="IPDE_${itemNumber}_F" value="F" data-group="IPDE_${itemNumber}" required></td>`;
+             ipdeBody.appendChild(row);
+        }
+    });
+
+    // Mutua exclusión de IPDE
+    function setupIpdeExclusivity() {
+        document.querySelectorAll('#ipde-questions-body input[type="checkbox"]').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                const group = this.getAttribute('data-group');
+                if (this.checked) {
+                    document.querySelectorAll(`input[data-group="${group}"]`).forEach(otherCheckbox => {
+                        if (otherCheckbox !== this) {
+                            otherCheckbox.checked = false;
+                        }
+                    });
+                }
+            });
+        });
+    }
+    
+    // Lógica de Firma y Controles (Corregida)
+    const setupSignatureCanvas = () => { 
+        let drawing = false;
+        const ctx = signatureCanvas.getContext('2d');
+        ctx.lineWidth = 2; // Asegurar grosor
+        ctx.lineCap = 'round';
+        ctx.strokeStyle = '#000000'; // Asegurar color
+
+        ['mousedown', 'touchstart'].forEach(event => {
+            signatureCanvas.addEventListener(event, (e) => {
+                drawing = true;
+                e.preventDefault();
+                const rect = signatureCanvas.getBoundingClientRect();
+                const x = (e.clientX || e.touches[0].clientX) - rect.left;
+                const y = (e.clientY || e.touches[0].clientY) - rect.top;
+                ctx.beginPath();
+                ctx.moveTo(x, y);
+            }, false);
+        });
+
+        ['mouseup', 'touchend'].forEach(event => {
+            signatureCanvas.addEventListener(event, () => {
+                if (drawing) {
+                    drawing = false;
+                    signatureInput.value = signatureCanvas.toDataURL(); // Guarda la imagen de la firma
+                }
+            }, false);
+        });
+
+        ['mousemove', 'touchmove'].forEach(event => {
+            signatureCanvas.addEventListener(event, (e) => {
+                if (!drawing) return;
+                e.preventDefault();
+                const rect = signatureCanvas.getBoundingClientRect();
+                const x = (e.clientX || e.touches[0].clientX) - rect.left;
+                const y = (e.clientY || e.touches[0].clientY) - rect.top;
+                ctx.lineTo(x, y);
+                ctx.stroke();
+            }, false);
+        });
+
+        document.getElementById('clearSignature').addEventListener('click', () => {
+            ctx.clearRect(0, 0, signatureCanvas.width, signatureCanvas.height);
+            signatureInput.value = '';
+            signatureFeedback.style.display = 'block';
+        });
+    };
+    setupSignatureCanvas(); // Se llama la función de inicialización
+    setupIpdeExclusivity(); // Inicializa la exclusividad de IPDE
+
+    // Inicialización
+    goToPage(1); // Inicia en la primera página
+
+    // Función de exportación de datos (Mantenida)
+    function exportToExcel() {
+        const data = {};
+        const elements = form.querySelectorAll('input, textarea, select');
+        
+        elements.forEach(element => {
+            const name = element.name;
+            if (name) {
+                let value = element.value;
+
+                // Excluir inputs individuales de escalas, ya que solo queremos los totales
+                if (name.match(/^(HARS|ZUNG|BIS|SPIN|OAS|SOCIO)_([0-9]+|Q[0-9]+)$/) || name.match(/^(IPDE)_([0-9]+)_(V|F)$/)) {
+                    return;
+                }
+
+                if (element.type === 'checkbox') {
+                    if (element.checked) {
+                        data[name] = data[name] ? data[name] + ', ' + value : value;
+                    }
+                    return;
+                }
+                
+                if (element.type === 'radio') {
+                    if (element.checked) {
+                        data[name] = value;
+                    }
+                    return; 
+                }
+                data[name] = value;
+            }
+        });
+
+        // Agregar los totales IPDE manualmente
+        const ipdeV_total = document.querySelectorAll('#ipde-questions-body input[value="V"]:checked').length;
+        const ipdeF_total = document.querySelectorAll('#ipde-questions-body input[value="F"]:checked').length;
+
+        // Crear objeto final solo con datos y totales
+        const finalData = {
+            "Nombre": nameInput.value,
+            "Fecha": dateInput.value,
+            "Edad": document.getElementById('edad').value,
+            "Motivo_Consulta": document.getElementById('motivoConsulta').value.replace(/\n/g, ' | '),
+            "HARS_Puntuacion_Total": calculateHarsScore(),
+            "ZUNG_SDS_Puntuacion_Total": calculateZungSDScore(),
+            "BIS11_Puntuacion_Total": calculateBIS11Score(),
+            "SPIN_Puntuacion_Total": calculateSocialPhobiaScore(),
+            "OAS_Puntuacion_Total": calculateOASScore(),
+            "SOCIOPATIA_Puntuacion_Total": calculateSociopatiaScore(),
+            "IPDE_Total_V": ipdeV_total,
+            "IPDE_Total_F": ipdeF_total,
+            "Firma_Digital_URL": signatureInput.value.substring(0, 50) + '...', // Mostrar solo un snippet
+        };
+
+
+        const header = Object.keys(finalData);
+        const dataValues = Object.values(finalData);
+
+        const worksheet = XLSX.utils.aoa_to_sheet([header, dataValues]);
+        const workbook = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(workbook, worksheet, "Resultados_Evaluacion");
+
+        const date = new Date().toISOString().slice(0, 10);
+        const nombreCliente = document.getElementById('nombre').value.replace(/[^a-zA-Z0-9]/g, '_') || 'Nuevo_Cliente';
+        const filename = `Consulta_${nombreCliente}_${date}.xlsx`;
+
+        XLSX.writeFile(workbook, filename);
+    }
+
+  // helper que ya deberías tener, pero por si no:
+  function getRadioValue(name) {
+    const els = document.getElementsByName(name);
+    for (const el of els) {
+      if (el.checked) return el.value;
+    }
+    return 0;
+  }
+
+  function calculateIPDMUVScore() {
+    let v = 0;
+    for (let i = 1; i <= 21; i++) {
+      const val = getRadioValue(`IPDMUV_${i}`);
+      // contamos las respuestas "V" (verdadero)
+      if (val === 'V' || val === 1 || val === '1') v++;
+    }
+    const out = document.getElementById('resumenIPDMUV');
+    if (out) out.textContent = v;
+    return v;
+  }
+
+  function calculateViolenciaParejaScore() {
+    let score = 0;
+    for (let i = 1; i <= 26; i++) {
+      const val = Number(getRadioValue(`VP_${i}`) || 0);
+      score += val;
+    }
+    const out = document.getElementById('resumenVP');
+    if (out) out.textContent = score;
+    return score;
+  }
+
+</script>
+</body>
+</html>
